@@ -1,0 +1,2257 @@
+<!DOCTYPE html><html lang="id"><head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ggqezjrqizsicofenqab.supabase.co";
+const SUPABASE_KEY = "sb_publishable_P25EaDLccFHztBX6G7j3I3w_VsGcbf23l";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="JRC Administration">
+<meta name="description" content="Grup Custom Admin - Portal Rasmi">
+<meta name="robots" content="index, follow">
+<title>Grup Custom Admin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, textarea { -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
+
+  /* ===== TOP BAR ===== */
+  #topBar {
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(135deg, #001433 0%, #002b66 50%, #001433 100%);
+    border-bottom: 1px solid #0066ff;
+    padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 0 25px rgba(0, 102, 255, 0.35), inset 0 -1px 0 rgba(0,170,255,0.4);
+    min-height: 56px;
+  }
+  #topBar .left, #topBar .right { display: flex; align-items: center; gap: 6px; }
+  .top-btn {
+    background: rgba(0, 102, 255, 0.18);
+    border: 1px solid #0066ff;
+    color: #eaf3ff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+    white-space: nowrap;
+    min-height: 40px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .top-btn:hover { background: rgba(0, 102, 255, 0.45); box-shadow: 0 0 12px rgba(0,170,255,0.6); }
+  .top-btn.lang-btn {
+    background: linear-gradient(135deg, rgba(0,170,255,0.35), rgba(0,102,255,0.35));
+    border: 1px solid #00bbff;
+    color: #fff;
+    font-size: 14px;
+    padding: 9px 14px;
+    box-shadow: 0 0 14px rgba(0,170,255,0.5);
+  }
+  .top-btn.lang-btn:hover { box-shadow: 0 0 22px rgba(0,170,255,0.8); }
+
+  #langDropdown {
+    position: absolute; top: 56px; left: 12px;
+    background: #001433;
+    border: 1px solid #0066ff;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 200;
+    box-shadow: 0 6px 20px rgba(0,102,255,0.5);
+    min-width: 180px;
+  }
+  #langDropdown button {
+    display: block; width: 100%;
+    background: transparent; border: none; color: #eaf3ff;
+    padding: 12px 16px; text-align: left; cursor: pointer; font-size: 14px;
+    border-bottom: 1px solid rgba(0,102,255,0.2);
+  }
+  #langDropdown button:last-child { border-bottom: none; }
+  #langDropdown button:hover { background: rgba(0,102,255,0.3); }
+  #langDropdown button.active { background: rgba(0,170,255,0.25); color: #00bbff; }
+
+  /* ===== VIEWS ===== */
+  .view {
+    max-width: 900px; margin: 0 auto; padding: 20px 16px 40px;
+    min-height: calc(100vh - 56px);
+  }
+  .hidden { display: none !important; }
+
+  /* ===== HOME ===== */
+  #homeView {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding-top: 40px; min-height: calc(100vh - 56px);
+  }
+  .logo-badge {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #00bbff, #0066ff 60%, #001433 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; margin-bottom: 24px;
+    box-shadow: 0 0 35px rgba(0,170,255,0.6), inset 0 0 20px rgba(255,255,255,0.1);
+    border: 2px solid rgba(0,170,255,0.6);
+  }
+  #welcomeTitle {
+    font-size: 28px; line-height: 1.3;
+    background: linear-gradient(135deg, #00d4ff 0%, #0077ff 50%, #00aaff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 35px rgba(0, 170, 255, 0.5);
+    margin-bottom: 14px; font-weight: 800;
+    padding: 0 10px;
+  }
+  #welcomeSubtitle { color: #9bb8e0; font-size: 15px; margin-bottom: 36px; max-width: 460px; }
+  .home-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    border: none; cursor: pointer; font-weight: 700; border-radius: 10px;
+    transition: all .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 48px; padding: 12px 22px; font-size: 15px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0066ff 0%, #00aaff 100%);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(0,102,255,0.5);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #0077ff 0%, #00bbff 100%); box-shadow: 0 0 30px rgba(0,170,255,0.7); }
+  .btn-secondary {
+    background: rgba(0,170,255,0.12);
+    color: #00bbff;
+    border: 1px solid #0066ff;
+  }
+  .btn-secondary:hover { background: rgba(0,170,255,0.25); }
+  .btn-danger {
+    background: linear-gradient(135deg, #cc0033 0%, #ff3366 100%);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255,51,102,0.45);
+  }
+  .btn-danger:hover { box-shadow: 0 0 26px rgba(255,51,102,0.7); }
+  .btn-block { display: block; width: 100%; }
+
+  /* ===== FORMS ===== */
+  .form-card {
+    background: linear-gradient(135deg, rgba(0,30,80,0.6) 0%, rgba(0,15,45,0.6) 100%);
+    border: 1px solid #0066ff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    max-width: 420px; margin: 0 auto;
+    box-shadow: 0 0 30px rgba(0,102,255,0.25), inset 0 1px 0 rgba(0,170,255,0.2);
+  }
+  .form-card h2 {
+    color: #00bbff; margin-bottom: 8px; text-align: center; font-size: 22px;
+    text-shadow: 0 0 14px rgba(0,170,255,0.5);
+  }
+  .form-card .subtitle { color: #8fb3e0; font-size: 13px; text-align: center; margin-bottom: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; color: #9bb8e0; font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+  .form-group input {
+    width: 100%; background: #050a14;
+    border: 1px solid #1a3a66; color: #fff;
+    padding: 14px 16px; border-radius: 10px; font-size: 16px;
+    transition: all .15s ease;
+  }
+  .form-group input:focus { outline: none; border-color: #0066ff; box-shadow: 0 0 12px rgba(0,102,255,0.6); background: #0a1424; }
+  .form-footer { text-align: center; margin-top: 18px; font-size: 13px; color: #8fb3e0; }
+  .form-footer a { color: #00bbff; text-decoration: none; cursor: pointer; font-weight: 600; }
+  .form-footer a:hover { text-decoration: underline; }
+
+  /* ===== CHAT ===== */
+  #chatView { padding: 0; max-width: 100%; height: calc(100vh - 56px); display: flex; flex-direction: column; }
+  .chat-header {
+    background: linear-gradient(135deg, #001433 0%, #002b66 100%);
+    padding: 10px 14px; border-bottom: 1px solid #0066ff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 2px 12px rgba(0,102,255,0.3);
+  }
+  .chat-header .ch-left { display: flex; align-items: center; gap: 10px; }
+  .chat-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #0066ff 0%, #00aaff 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 0 12px rgba(0,170,255,0.5);
+  }
+  .chat-title-info { display: flex; flex-direction: column; }
+  .chat-title { color: #fff; font-weight: 700; font-size: 15px; }
+  .chat-subtitle { color: #6fa3d8; font-size: 11px; }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 14px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    background: #050a14;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0,102,255,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0,170,255,0.03) 0%, transparent 50%);
+  }
+  .msg-row { display: flex; }
+  .msg-row.self { justify-content: flex-end; }
+  .msg-row.other { justify-content: flex-start; }
+  .msg-bubble {
+    max-width: 78%; padding: 9px 12px 6px;
+    border-radius: 14px; word-wrap: break-word; word-break: break-word;
+    position: relative; font-size: 14px; line-height: 1.4;
+    -webkit-user-select: none; user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .msg-bubble.self {
+    background: linear-gradient(135deg, #0058c9 0%, #0077ff 100%);
+    color: #fff; border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,102,255,0.4);
+  }
+  .msg-bubble.other {
+    background: #1a2333; color: #eef4ff;
+    border: 1px solid #2a3f5f; border-bottom-left-radius: 4px;
+  }
+  .msg-text { white-space: pre-wrap; }
+  .msg-time { font-size: 10px; opacity: 0.7; margin-top: 3px; text-align: right; }
+  .msg-bubble.other .msg-time { text-align: left; }
+  .msg-date-sep {
+    text-align: center; color: #6fa3d8; font-size: 11px;
+    margin: 8px 0; padding: 4px 10px; align-self: center;
+    background: rgba(0,102,255,0.1); border-radius: 10px;
+  }
+
+  .spam-warning {
+    background: linear-gradient(135deg, rgba(255,0,0,0.15) 0%, rgba(204,0,51,0.15) 100%);
+    border: 1px solid #ff3355; color: #ff6688;
+    padding: 10px 12px; margin: 0 12px 6px;
+    border-radius: 10px; font-size: 12px; text-align: center;
+    line-height: 1.5; font-weight: 600;
+    box-shadow: 0 0 14px rgba(255,51,85,0.3);
+  }
+
+  .chat-input-bar {
+    background: #0a1424; border-top: 1px solid #1a3a66;
+    padding: 10px 12px; display: flex; gap: 8px; align-items: center;
+  }
+  .chat-input-bar input {
+    flex: 1; background: #1a2333; border: 1px solid #2a3f5f; color: #fff;
+    padding: 12px 16px; border-radius: 24px; font-size: 14px;
+  }
+  .chat-input-bar input:focus { outline: none; border-color: #0066ff; box-shadow: 0 0 10px rgba(0,102,255,0.5); }
+  .chat-input-bar button {
+    background: linear-gradient(135deg, #0066ff 0%, #00aaff 100%);
+    border: none; color: #fff; padding: 12px 18px;
+    border-radius: 24px; font-weight: 700; cursor: pointer; font-size: 14px;
+    box-shadow: 0 0 12px rgba(0,102,255,0.5); min-height: 44px;
+  }
+  .chat-input-bar button:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .chat-input-bar input:disabled { opacity: 0.5; }
+
+  /* ===== ADMIN PANEL ===== */
+  #adminView { padding: 16px; max-width: 1100px; }
+  .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .admin-title { color: #00bbff; font-size: 22px; font-weight: 800; text-shadow: 0 0 14px rgba(0,170,255,0.5); }
+  .admin-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat-card {
+    flex: 1; min-width: 140px;
+    background: linear-gradient(135deg, rgba(0,30,80,0.6), rgba(0,15,45,0.6));
+    border: 1px solid #0066ff; border-radius: 12px; padding: 12px 14px;
+    box-shadow: 0 0 16px rgba(0,102,255,0.2);
+  }
+  .stat-card .label { color: #9bb8e0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .value { color: #00bbff; font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+  .users-list {
+    background: rgba(0,20,50,0.4);
+    border: 1px solid #0066ff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,102,255,0.2);
+  }
+  .user-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr auto;
+    gap: 10px; padding: 12px 14px;
+    border-bottom: 1px solid rgba(0,102,255,0.2);
+    align-items: center; cursor: pointer; transition: background .15s;
+  }
+  .user-row:hover { background: rgba(0,102,255,0.12); }
+  .user-row:last-child { border-bottom: none; }
+  .user-row .u-name { color: #fff; font-weight: 700; font-size: 14px; }
+  .user-row .u-phone { color: #9bb8e0; font-size: 13px; }
+  .user-row .u-device { color: #6fa3d8; font-size: 11px; margin-top: 2px; }
+  .user-row .u-time { color: #8fb3e0; font-size: 11px; }
+  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .status-online { background: #00ff88; box-shadow: 0 0 6px #00ff88; }
+  .status-offline { background: #555; }
+  .status-blocked { background: #ff3355; box-shadow: 0 0 6px #ff3355; }
+  .u-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .u-actions button {
+    border: none; cursor: pointer; padding: 7px 10px;
+    border-radius: 8px; font-size: 12px; font-weight: 600;
+    min-height: 34px;
+  }
+  .btn-view { background: rgba(0,170,255,0.2); color: #00bbff; border: 1px solid #0066ff; }
+  .btn-block-small { background: rgba(255,51,102,0.2); color: #ff6688; border: 1px solid #ff3355; }
+  .btn-unblock-small { background: rgba(0,255,136,0.15); color: #00ff88; border: 1px solid #00cc66; }
+
+  .empty-state { padding: 40px 20px; text-align: center; color: #8fb3e0; }
+
+  /* ===== MODALS ===== */
+  .modal {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000; padding: 16px;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .modal-content {
+    background: linear-gradient(135deg, #0a0f1f 0%, #001433 100%);
+    border: 1px solid #0066ff;
+    border-radius: 16px; padding: 22px 20px;
+    max-width: 480px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 0 40px rgba(0,102,255,0.5), inset 0 1px 0 rgba(0,170,255,0.3);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn { from { transform: translateY(20px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+  .modal-content h3 {
+    color: #00bbff; margin-bottom: 16px; font-size: 19px; text-align: center;
+    text-shadow: 0 0 12px rgba(0,170,255,0.5);
+  }
+  .modal-content .modal-body { color: #eaf3ff; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-actions .btn { flex: 1; }
+  .rules-list { list-style: none; }
+  .rules-list li {
+    background: rgba(0,102,255,0.08);
+    border-left: 3px solid #00bbff;
+    padding: 10px 12px; margin-bottom: 8px;
+    border-radius: 6px; color: #eaf3ff; font-size: 13px; line-height: 1.5;
+  }
+  .rules-list li strong { color: #00bbff; }
+  .warning-box {
+    background: linear-gradient(135deg, rgba(255,170,0,0.15), rgba(255,51,0,0.15));
+    border: 1px solid #ff9933; color: #ffcc66;
+    padding: 12px 14px; border-radius: 10px; font-size: 13px;
+    line-height: 1.55; margin-bottom: 14px; text-align: center;
+  }
+
+  /* Toast / Alert */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, #cc0033, #ff3355);
+    color: #fff; padding: 12px 20px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; z-index: 2000;
+    box-shadow: 0 4px 20px rgba(255,51,85,0.6);
+    max-width: 90%; text-align: center;
+    animation: toastIn .3s ease;
+  }
+  .toast.success { background: linear-gradient(135deg, #006633, #00cc66); box-shadow: 0 4px 20px rgba(0,204,102,0.5); }
+  .toast.info { background: linear-gradient(135deg, #003366, #0066ff); box-shadow: 0 4px 20px rgba(0,102,255,0.5); }
+  @keyframes toastIn { from { transform: translateX(-50%) translateY(20px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    #welcomeTitle { font-size: 22px; }
+    #welcomeSubtitle { font-size: 13px; }
+    .top-btn { padding: 8px 10px; font-size: 12px; }
+    .top-btn.lang-btn { font-size: 13px; padding: 8px 12px; }
+    .view { padding: 14px 12px 30px; }
+    .user-row { grid-template-columns: 1fr; gap: 6px; }
+    .user-row .u-actions { justify-content: flex-start; }
+    .form-card { padding: 18px 14px; }
+    .msg-bubble { max-width: 85%; font-size: 13px; }
+    .modal-content { padding: 18px 14px; }
+    .admin-title { font-size: 18px; }
+    #adminView { padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .top-btn .btn-text { display: none; }
+    .top-btn { padding: 8px 10px; }
+    .top-btn.lang-btn .btn-text { display: inline; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0a1424; }
+  ::-webkit-scrollbar-thumb { background: #0066ff; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00aaff; }
+
+  /* ===== JRC LOGO ===== */
+  .jrc-logo-container {
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    width: 210px;
+    height: 270px;
+    position: relative;
+  }
+  .jrc-logo-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,120,255,0.22) 0%, rgba(0,80,200,0.10) 40%, transparent 70%);
+    animation: jrcGlowPulse 4s ease-in-out infinite;
+    top: 15px;
+    pointer-events: none;
+  }
+  @keyframes jrcGlowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  .jrc-logo-rotate {
+    transform-style: preserve-3d;
+    animation: jrcSlowRotate 120s linear infinite;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .jrc-logo-rotate svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 12px rgba(0,136,255,0.5)) drop-shadow(0 0 25px rgba(0,80,200,0.2));
+  }
+  @keyframes jrcSlowRotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+  }
+  .jrc-logo-small {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jrc-logo-small svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 5px rgba(0,136,255,0.4));
+  }
+  @media (max-width: 640px) {
+    .jrc-logo-container { width: 170px; height: 220px; margin-bottom: 14px; }
+    .jrc-logo-glow { width: 155px; height: 155px; top: 12px; }
+    .jrc-logo-small { width: 28px; height: 28px; }
+  }
+  @media (max-width: 380px) {
+    .jrc-logo-container { width: 145px; height: 190px; margin-bottom: 10px; }
+    .jrc-logo-glow { width: 130px; height: 130px; top: 10px; }
+  }
+  /* Admin Lock Message */
+  #adminLockMsg {
+    background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(204,0,51,0.15));
+    border: 1px solid #ff3355;
+    color: #ff6688;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .jrc-text-counter {
+    transform-box: view-box;
+    transform-origin: 150px 200px;
+    animation: jrcTextCounter 120s linear infinite;
+  }
+  @keyframes jrcTextCounter {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+  }
+
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var isBot = false;
+  if (navigator.webdriver) isBot = true;
+  if (window._phantom || window.__nightmare) isBot = true;
+  if (window.callPhantom || window._selenium) isBot = true;
+  try {
+    if (document.$cdc_asdjflasutopfhvcZLmcfl_ || document.$chrome_asyncScriptInfo) isBot = true;
+  } catch(e) {}
+  if (isBot) {
+    document.documentElement.innerHTML = '<html><head><meta charset="UTF-8"><title>Grup Custom Admin</title></head><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:20px;"><div><p>Ini adalah laman web rasmi &amp; asli milik penuh penciptanya. Tiada maklumat lanjut boleh didedahkan.</p></div></body></html>';
+    throw new Error('Blocked');
+  }
+})();
+</script>
+
+<!-- TOP BAR -->
+<div id="topBar">
+  <div class="left">
+    <button class="top-btn lang-btn" id="langBtn">
+      <span id="langFlag">🇮🇩</span><span class="btn-text" id="langLabel">Indonesia</span> ▾
+    </button>
+  </div>
+  <div class="right">
+    <button class="top-btn" id="rulesBtn"><span>📜</span><span class="btn-text">Peraturan</span></button>
+    <button class="top-btn" id="adminBtn"><span>🔐</span><span class="btn-text">Admin</span></button>
+  </div>
+</div>
+<div id="langDropdown" class="hidden">
+  <button data-lang="id" class="active">🇮🇩 Indonesia</button>
+  <button data-lang="ms">🇲🇾 Melayu</button>
+  <button data-lang="en">🇬🇧 English</button>
+</div>
+
+<!-- HOME -->
+<div id="homeView" class="view hidden">
+<div class="jrc-logo-container">
+  <div class="jrc-logo-glow"></div>
+  <div class="jrc-logo-rotate">
+    <svg viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="jrcBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002244"></stop>
+      <stop offset="25%" stop-color="#0077dd"></stop>
+      <stop offset="50%" stop-color="#00aaff"></stop>
+      <stop offset="75%" stop-color="#0055aa"></stop>
+      <stop offset="100%" stop-color="#001133"></stop>
+    </linearGradient>
+    <radialGradient id="jrcFillGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#0c2e60"></stop>
+      <stop offset="60%" stop-color="#061a42"></stop>
+      <stop offset="100%" stop-color="#020e28"></stop>
+    </radialGradient>
+    <radialGradient id="jrcGlassHL" cx="35%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"></stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="jrcCrownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00aaff"></stop>
+      <stop offset="50%" stop-color="#0066cc"></stop>
+      <stop offset="100%" stop-color="#002d5e"></stop>
+    </linearGradient>
+    <linearGradient id="jrcCrownStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0066aa"></stop>
+      <stop offset="50%" stop-color="#00ccff"></stop>
+      <stop offset="100%" stop-color="#005588"></stop>
+    </linearGradient>
+    <linearGradient id="jrcTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"></stop>
+      <stop offset="100%" stop-color="#88ccff"></stop>
+    </linearGradient>
+    <radialGradient id="jrcGemGrad" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"></stop>
+      <stop offset="40%" stop-color="#66ddff"></stop>
+      <stop offset="100%" stop-color="#0077bb"></stop>
+    </radialGradient>
+    <filter id="jrcGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+      <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <filter id="jrcGemGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"></feGaussianBlur>
+      <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <clipPath id="jrcCircleClip">
+      <circle cx="150" cy="185" r="94"></circle>
+    </clipPath>
+  </defs>
+  <!-- Crown -->
+  <g filter="url(#jrcGlow)">
+    <path d="M 52,92 L 52,62 L 70,30 L 90,58 L 112,18 L 130,52 L 150,12 L 170,52 L 188,18 L 210,58 L 230,30 L 248,62 L 248,92 Z" fill="url(#jrcCrownGrad)" stroke="url(#jrcCrownStroke)" stroke-width="1.5"></path>
+    <rect x="48" y="86" width="204" height="10" rx="3" fill="url(#jrcCrownGrad)" stroke="url(#jrcCrownStroke)" stroke-width="1"></rect>
+    <line x1="70" y1="90" x2="70" y2="34" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="112" y1="90" x2="112" y2="22" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="150" y1="90" x2="150" y2="16" stroke="#ffffff" stroke-opacity="0.15" stroke-width="0.5"></line>
+    <line x1="188" y1="90" x2="188" y2="22" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="230" y1="90" x2="230" y2="34" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <circle cx="70" cy="30" r="4" fill="url(#jrcGemGrad)" filter="url(#jrcGemGlow)"></circle>
+    <circle cx="112" cy="18" r="4" fill="url(#jrcGemGrad)" filter="url(#jrcGemGlow)"></circle>
+    <circle cx="150" cy="12" r="5" fill="url(#jrcGemGrad)" filter="url(#jrcGemGlow)"></circle>
+    <circle cx="188" cy="18" r="4" fill="url(#jrcGemGrad)" filter="url(#jrcGemGlow)"></circle>
+    <circle cx="230" cy="30" r="4" fill="url(#jrcGemGrad)" filter="url(#jrcGemGlow)"></circle>
+  </g>
+  <!-- Main Circle -->
+  <circle cx="150" cy="185" r="100" fill="url(#jrcFillGrad)" stroke="url(#jrcBorderGrad)" stroke-width="8"></circle>
+  <!-- Glass Highlight -->
+  <circle cx="150" cy="185" r="95" fill="url(#jrcGlassHL)"></circle>
+  <!-- Inner Rings -->
+  <circle cx="150" cy="185" r="88" fill="none" stroke="#0088ff" stroke-opacity="0.2" stroke-width="1"></circle>
+  <circle cx="150" cy="185" r="85" fill="none" stroke="#00aaff" stroke-opacity="0.12" stroke-width="0.5" stroke-dasharray="4,4"></circle>
+  <!-- Shimmer -->
+  <g clip-path="url(#jrcCircleClip)">
+    <ellipse cx="100" cy="185" rx="35" ry="75" fill="#ffffff" fill-opacity="0.07">
+      <animateTransform attributeName="transform" type="translate" from="-80,0" to="180,0" dur="7s" repeatCount="indefinite"></animateTransform>
+    </ellipse>
+    <ellipse cx="200" cy="180" rx="25" ry="55" fill="#b4dcff" fill-opacity="0.05">
+      <animateTransform attributeName="transform" type="translate" from="80,0" to="-200,0" dur="5s" repeatCount="indefinite"></animateTransform>
+    </ellipse>
+  </g>
+  <g class="jrc-text-counter">
+  <!-- JRC Text Shadow -->
+  <text x="152" y="202" text-anchor="middle" font-size="52" font-weight="900" fill="#003388" fill-opacity="0.5" font-family="Segoe UI,Arial,sans-serif">JRC</text>
+  <!-- JRC Text -->
+  <text x="150" y="200" text-anchor="middle" font-size="52" font-weight="900" fill="url(#jrcTextGrad)" font-family="Segoe UI,Arial,sans-serif" filter="url(#jrcGlow)">JRC</text>
+  <!-- Subtitle -->
+  <text x="150" y="310" text-anchor="middle" font-size="15" font-weight="600" fill="#00bbff" font-family="Segoe UI,Arial,sans-serif" filter="url(#jrcGlow)">Custom Room Admin</text>
+  </g>
+</svg>
+  </div>
+</div>
+  <h1 id="welcomeTitle">Selamat Datang ke Grup Custom Admin</h1>
+  <p id="welcomeSubtitle">Silakan mendaftar untuk mengobrol dengan Admin</p>
+  <div class="home-actions">
+    <button class="btn btn-primary" id="goRegisterBtn">📝 <span data-i18n="registerBtn">Daftar</span></button>
+    <button class="btn btn-secondary" id="goLoginBtn">🔑 <span data-i18n="loginBtn">Masuk</span></button>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="registerView" class="view hidden">
+  <div class="form-card">
+    <h2 data-i18n="registerTitle">Pendaftaran</h2>
+    <p class="subtitle" data-i18n="registerSubtitle">Isi data anda dengan sebenar-benarnya</p>
+    <div class="form-group">
+      <label data-i18n="fullNameLabel">Nama Lengkap</label>
+      <input type="text" id="regName" autocomplete="off" maxlength="60">
+    </div>
+    <div class="form-group">
+      <label data-i18n="phoneLabel">Nomor Telepon (angka sahaja)</label>
+      <input type="tel" id="regPhone" inputmode="numeric" pattern="[0-9]*" maxlength="20" autocomplete="off">
+    </div>
+    <button class="btn btn-primary btn-block" id="registerSubmitBtn" data-i18n="registerSubmitBtn">Daftar Sekarang</button>
+    <div class="form-footer">
+      <span data-i18n="haveAccount">Sudah punya akun?</span>
+      <a id="toLoginLink" data-i18n="loginBtn">Masuk</a>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginView" class="view hidden">
+  <div class="form-card">
+    <h2 data-i18n="loginTitle">Log Masuk</h2>
+    <p class="subtitle" data-i18n="loginSubtitle">Gunakan nama &amp; nomor telepon yang sudah didaftarkan</p>
+    <div class="form-group">
+      <label data-i18n="fullNameLabel">Nama Lengkap</label>
+      <input type="text" id="loginName" autocomplete="off" maxlength="60">
+    </div>
+    <div class="form-group">
+      <label data-i18n="phoneLabel">Nomor Telepon (angka sahaja)</label>
+      <input type="tel" id="loginPhone" inputmode="numeric" pattern="[0-9]*" maxlength="20" autocomplete="off">
+    </div>
+    <button class="btn btn-primary btn-block" id="loginSubmitBtn" data-i18n="loginSubmitBtn">Masuk Sekarang</button>
+    <div class="form-footer">
+      <span data-i18n="noAccount">Belum punya akun?</span>
+      <a id="toRegisterLink" data-i18n="registerBtn">Daftar</a>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chatView" class="view hidden">
+  <div class="chat-header">
+    <div class="ch-left">
+      <div class="chat-avatar">💬</div>
+      <div class="chat-title-info">
+        <div class="chat-title" id="chatTitle">💬 Bual dengan Admin</div>
+        <div class="chat-subtitle" id="chatSub">Admin Grup Custom Admin</div>
+      </div>
+    </div>
+    <button class="top-btn" id="logoutBtn"><span>🚪</span><span class="btn-text" data-i18n="logoutBtn">Log Keluar</span></button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div id="spamWarningBox"></div>
+  <div class="chat-input-bar">
+    <input type="text" id="msgInput" autocomplete="off" maxlength="500" placeholder="Tulis mesej...">
+    <button id="sendBtn" data-i18n="sendBtn">Hantar</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminView" class="view">
+  <div class="admin-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="jrc-logo-small">
+        <svg viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ajrcBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002244"></stop>
+      <stop offset="25%" stop-color="#0077dd"></stop>
+      <stop offset="50%" stop-color="#00aaff"></stop>
+      <stop offset="75%" stop-color="#0055aa"></stop>
+      <stop offset="100%" stop-color="#001133"></stop>
+    </linearGradient>
+    <radialGradient id="ajrcFillGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#0c2e60"></stop>
+      <stop offset="60%" stop-color="#061a42"></stop>
+      <stop offset="100%" stop-color="#020e28"></stop>
+    </radialGradient>
+    <radialGradient id="ajrcGlassHL" cx="35%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"></stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="ajrcCrownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00aaff"></stop>
+      <stop offset="50%" stop-color="#0066cc"></stop>
+      <stop offset="100%" stop-color="#002d5e"></stop>
+    </linearGradient>
+    <linearGradient id="ajrcCrownStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0066aa"></stop>
+      <stop offset="50%" stop-color="#00ccff"></stop>
+      <stop offset="100%" stop-color="#005588"></stop>
+    </linearGradient>
+    <linearGradient id="ajrcTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"></stop>
+      <stop offset="100%" stop-color="#88ccff"></stop>
+    </linearGradient>
+    <radialGradient id="ajrcGemGrad" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"></stop>
+      <stop offset="40%" stop-color="#66ddff"></stop>
+      <stop offset="100%" stop-color="#0077bb"></stop>
+    </radialGradient>
+    <filter id="ajrcGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+      <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <filter id="ajrcGemGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"></feGaussianBlur>
+      <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+    </filter>
+    <clipPath id="ajrcCircleClip">
+      <circle cx="150" cy="185" r="94"></circle>
+    </clipPath>
+  </defs>
+  <!-- Crown -->
+  <g filter="url(#ajrcGlow)">
+    <path d="M 52,92 L 52,62 L 70,30 L 90,58 L 112,18 L 130,52 L 150,12 L 170,52 L 188,18 L 210,58 L 230,30 L 248,62 L 248,92 Z" fill="url(#ajrcCrownGrad)" stroke="url(#ajrcCrownStroke)" stroke-width="1.5"></path>
+    <rect x="48" y="86" width="204" height="10" rx="3" fill="url(#ajrcCrownGrad)" stroke="url(#ajrcCrownStroke)" stroke-width="1"></rect>
+    <line x1="70" y1="90" x2="70" y2="34" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="112" y1="90" x2="112" y2="22" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="150" y1="90" x2="150" y2="16" stroke="#ffffff" stroke-opacity="0.15" stroke-width="0.5"></line>
+    <line x1="188" y1="90" x2="188" y2="22" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <line x1="230" y1="90" x2="230" y2="34" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"></line>
+    <circle cx="70" cy="30" r="4" fill="url(#ajrcGemGrad)" filter="url(#ajrcGemGlow)"></circle>
+    <circle cx="112" cy="18" r="4" fill="url(#ajrcGemGrad)" filter="url(#ajrcGemGlow)"></circle>
+    <circle cx="150" cy="12" r="5" fill="url(#ajrcGemGrad)" filter="url(#ajrcGemGlow)"></circle>
+    <circle cx="188" cy="18" r="4" fill="url(#ajrcGemGrad)" filter="url(#ajrcGemGlow)"></circle>
+    <circle cx="230" cy="30" r="4" fill="url(#ajrcGemGrad)" filter="url(#ajrcGemGlow)"></circle>
+  </g>
+  <!-- Main Circle -->
+  <circle cx="150" cy="185" r="100" fill="url(#ajrcFillGrad)" stroke="url(#ajrcBorderGrad)" stroke-width="8"></circle>
+  <!-- Glass Highlight -->
+  <circle cx="150" cy="185" r="95" fill="url(#ajrcGlassHL)"></circle>
+  <!-- Inner Rings -->
+  <circle cx="150" cy="185" r="88" fill="none" stroke="#0088ff" stroke-opacity="0.2" stroke-width="1"></circle>
+  <circle cx="150" cy="185" r="85" fill="none" stroke="#00aaff" stroke-opacity="0.12" stroke-width="0.5" stroke-dasharray="4,4"></circle>
+  <!-- Shimmer -->
+  <g clip-path="url(#ajrcCircleClip)">
+    <ellipse cx="100" cy="185" rx="35" ry="75" fill="#ffffff" fill-opacity="0.07">
+      <animateTransform attributeName="transform" type="translate" from="-80,0" to="180,0" dur="7s" repeatCount="indefinite"></animateTransform>
+    </ellipse>
+    <ellipse cx="200" cy="180" rx="25" ry="55" fill="#b4dcff" fill-opacity="0.05">
+      <animateTransform attributeName="transform" type="translate" from="80,0" to="-200,0" dur="5s" repeatCount="indefinite"></animateTransform>
+    </ellipse>
+  </g>
+  <g class="jrc-text-counter">
+  <!-- JRC Text Shadow -->
+  <text x="152" y="202" text-anchor="middle" font-size="52" font-weight="900" fill="#003388" fill-opacity="0.5" font-family="Segoe UI,Arial,sans-serif">JRC</text>
+  <!-- JRC Text -->
+  <text x="150" y="200" text-anchor="middle" font-size="52" font-weight="900" fill="url(#ajrcTextGrad)" font-family="Segoe UI,Arial,sans-serif" filter="url(#ajrcGlow)">JRC</text>
+  <!-- Subtitle -->
+  <text x="150" y="310" text-anchor="middle" font-size="15" font-weight="600" fill="#00bbff" font-family="Segoe UI,Arial,sans-serif" filter="url(#ajrcGlow)">Custom Room Admin</text>
+  </g>
+</svg>
+      </div>
+      <div class="admin-title" data-i18n="adminPanelTitle">🔐 Panel Admin</div>
+    </div>
+    <button class="btn btn-secondary" id="adminBackBtn"><span>←</span> <span data-i18n="exitAdmin">Keluar Admin</span></button>
+  </div>
+  <div class="admin-stats">
+    <div class="stat-card">
+      <div class="label" data-i18n="statTotal">Jumlah Ahli</div>
+      <div class="value" id="statTotal">2</div>
+    </div>
+    <div class="stat-card">
+      <div class="label" data-i18n="statOnline">Dalam Talian</div>
+      <div class="value" id="statOnline">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label" data-i18n="statBlocked">Disekat</div>
+      <div class="value" id="statBlocked">0</div>
+    </div>
+  </div>
+  <div style="margin-bottom: 14px; display:flex; gap:8px;">
+    <button class="btn btn-secondary" id="backupBtn" style="flex:1;">💾 <span data-i18n="backupBtn">Muat Turun Sandaran Data</span></button>
+    <button class="btn btn-secondary" id="downloadHtmlBtn" style="flex:1;">📦 <span data-i18n="downloadHtmlBtn">📦 Muat Turun index.html Lengkap</span></button>
+  </div>
+  <div class="users-list" id="usersList"><div class="user-row">
+      <div>
+        <div class="u-name">Gddf</div>
+        <div class="u-phone">01733255689</div>
+        <div class="u-device">ID: DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div>
+      </div>
+      <div class="u-time">
+        <div><span class="status-dot status-offline"></span>Luar talian</div>
+        <div style="margin-top:3px;">Aktif: 04/07/2026 20:16:30</div>
+        <div style="margin-top:2px;">Daftar: 04/07/2026 20:16:15</div>
+      </div>
+      <div></div>
+      <div class="u-actions">
+        <button class="btn-view" data-phone="01733255689">Bual</button>
+        <button class="btn-block-small" data-block="01733255689">Sekat Kekal</button>
+      </div></div><div class="user-row">
+      <div>
+        <div class="u-name">Adam</div>
+        <div class="u-phone">01733944312</div>
+        <div class="u-device">ID: DEV-5BEC0ED9-MR636JAK · Android Phone</div>
+      </div>
+      <div class="u-time">
+        <div><span class="status-dot status-offline"></span>Luar talian</div>
+        <div style="margin-top:3px;">Aktif: 04/07/2026 20:15:29</div>
+        <div style="margin-top:2px;">Daftar: 04/07/2026 16:14:34</div>
+      </div>
+      <div></div>
+      <div class="u-actions">
+        <button class="btn-view" data-phone="01733944312">Bual</button>
+        <button class="btn-block-small" data-block="01733944312">Sekat Kekal</button>
+      </div></div></div>
+  <div id="suspiciousLogSection" style="margin-top:16px;"><div style="background:rgba(0,20,50,0.4);border:1px solid #0066ff;border-radius:12px;overflow:hidden;box-shadow:0 0 20px rgba(0,102,255,0.2);"><div style="padding:12px 14px;background:rgba(0,30,80,0.6);border-bottom:1px solid #0066ff;"><div style="color:#00bbff;font-size:15px;font-weight:700;">⚠️ Log Mencurigakan</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:17</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:16</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:15</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:15</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:15</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:18:13</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255682 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div><div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;"><div style="color:#ff6688;font-weight:600;margin-bottom:4px;">Cubaan daftar berulang (peranti sama)</div><div style="color:#9bb8e0;">Jenis: duplicate_register · Masa: 04/07/2026 20:17:13</div><div style="color:#6fa3d8;font-size:11px;margin-top:2px;">01733255686 · DEV-5BEC0ED9-MR6BQKO4 · Android Phone</div></div></div></div>
+</div>
+
+<!-- ADMIN CONVERSATION VIEW -->
+<div id="adminChatView" class="view hidden" style="padding: 0; max-width: 100%; height: calc(100vh - 56px); display: flex; flex-direction: column;">
+  <div class="chat-header">
+    <div class="ch-left">
+      <button class="top-btn" id="adminChatBackBtn">←</button>
+      <div class="chat-avatar" id="adminChatAvatar">👤</div>
+      <div class="chat-title-info">
+        <div class="chat-title" id="adminChatName">-</div>
+        <div class="chat-subtitle" id="adminChatPhone">-</div>
+      </div>
+    </div>
+    <button class="btn btn-danger" id="blockUserBtn" style="min-height: 40px; padding: 8px 14px; font-size: 13px;">🚫 <span data-i18n="blockBtn">Sekat Kekal</span></button>
+  </div>
+  <div class="chat-messages" id="adminChatMessages"></div>
+  <div class="chat-input-bar">
+    <input type="text" id="adminMsgInput" autocomplete="off" maxlength="500" data-i18n-placeholder="adminReplyPlaceholder" placeholder="Balas sebagai Admin...">
+    <button id="adminSendBtn" data-i18n="sendBtn">Hantar</button>
+  </div>
+</div>
+
+<!-- RULES MODAL -->
+<div id="rulesModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 data-i18n="rulesTitle">📜 Peraturan Grup Custom Admin</h3>
+    <ul class="rules-list" id="rulesList"><li><strong>✅</strong> Wajib menggunakan nama asli &amp; nomor telepon yang aktif</li><li><strong>✅</strong> Maksimum 5 pesan dalam waktu 3 menit</li><li><strong>✅</strong> <strong>WAJIB BERBICARA DENGAN ADMIN SECARA PROFESIONAL</strong>, dilarang menggunakan bahasa kasar, makian atau menyakitkan hati</li><li><strong>✅</strong> <strong> PELANGGARAN AKAN DISEKAT PERMANEN TANPA PERINGATAN</strong></li><li><strong>✅</strong> Setiap perangkat hanya dapat didaftarkan <strong>SATU KALI SAJA</strong></li></ul>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="closeRulesBtn" data-i18n="closeBtn">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminLoginModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 data-i18n="adminLoginTitle">🔐 Akses Admin</h3>
+    <div id="adminLockMsg" class="hidden"></div>
+    <div class="form-group">
+      <label data-i18n="adminPasswordLabel">Kata Laluan Admin (6 digit)</label>
+      <input type="password" id="adminPwdInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelAdminLoginBtn" data-i18n="cancelBtn">Batal</button>
+      <button class="btn btn-primary" id="confirmAdminLoginBtn" data-i18n="enterBtn">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOUT WARNING MODAL -->
+<div id="logoutModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 data-i18n="logoutWarningTitle">⚠️ Peringatan Log Keluar</h3>
+    <div class="warning-box" id="logoutWarningText">⚠️ <strong>PERINGATAN PENTING:</strong> Jika Anda keluar, Anda <strong>WAJIB INGAT NAMA DAN NOMOR TELEPON ANDA SENDIRI</strong>. Perangkat Anda <strong>SUDAH DIREKAM</strong> dan <strong>TIDAK DAPAT</strong> mendaftar akun baru lagi selamanya. Tidak ada cara lain untuk masuk kembali selain menggunakan data asli.</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelLogoutBtn" data-i18n="cancelBtn">Batal</button>
+      <button class="btn btn-danger" id="confirmLogoutBtn" data-i18n="confirmLogoutBtn">Sah, Log Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- BLOCK CONFIRM MODAL -->
+<div id="blockModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 data-i18n="blockConfirmTitle">🚫 Sahkan Sekatan</h3>
+    <div class="warning-box" id="blockConfirmText">Anda akan menyekat kekal ahli ini. Nombor telefon &amp; ID peranti akan dimasukkan ke senarai hitam. Ahli ini tidak akan dapat log masuk atau mendaftar lagi selamanya. Teruskan?</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cancelBlockBtn" data-i18n="cancelBtn">Batal</button>
+      <button class="btn btn-danger" id="confirmBlockBtn" data-i18n="confirmBlockBtn">Sah, Sekat Kekal</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================================================================== -->
+<!-- ==================================================================== -->
+<!-- EMBEDDED DATA RESTORE SCRIPT (Grup Custom Admin)                     -->
+<!-- Auto-generated by admin "Muat Turun index.html Lengkap" button.      -->
+<!-- Restores ALL data into localStorage on first load. A marker key      -->
+<!-- prevents re-overwriting on subsequent loads so new changes persist.  -->
+<!-- ==================================================================== -->
+<script>
+(function() {
+  try {
+    var MARKER = "gca_embedded_restored";
+    if (localStorage.getItem(MARKER)) {
+      console.log("[Grup Custom Admin] Embedded data already restored. Skipping.");
+      return;
+    }
+    var DATA = {"gca_language":"id","gca_suspicious_log":"[{\"phone\":\"01733255686\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167433775,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167493726,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167495024,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167495706,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167495958,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496106,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496255,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496379,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496513,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496634,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496767,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167496884,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497006,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497134,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497262,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497397,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497530,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497663,\"type\":\"duplicate_register\"},{\"phone\":\"01733255682\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"attemptTime\":1783167497789,\"type\":\"duplicate_register\"}]","gca_lock_until_01733944312":"1783167477238","gca_msg_timestamps_01733944312":"[1783167252615,1783167288030,1783167290774,1783167294003,1783167297238]","gca_users":"[{\"name\":\"Adam\",\"phone\":\"01733944312\",\"deviceId\":\"DEV-5BEC0ED9-MR636JAK\",\"deviceType\":\"Android Phone\",\"registerTime\":1783152874029,\"lastActive\":1783167329243},{\"name\":\"Gddf\",\"phone\":\"01733255689\",\"deviceId\":\"DEV-5BEC0ED9-MR6BQKO4\",\"deviceType\":\"Android Phone\",\"registerTime\":1783167375160,\"lastActive\":1783167390169}]","gca_admin_session":"1783379790868","gca_admin_fail_count":"0","gca_messages":"{\"01733944312\":[{\"sender\":\"user\",\"text\":\"Assalamualaikum min\",\"time\":1783152898790},{\"sender\":\"admin\",\"text\":\"Waalaikumsalam ya nak apa\",\"time\":1783153408125},{\"sender\":\"user\",\"text\":\"Min key min\",\"time\":1783153452544},{\"sender\":\"user\",\"text\":\"Ada\",\"time\":1783153461224},{\"sender\":\"user\",\"text\":\"Mau\",\"time\":1783153465429},{\"sender\":\"user\",\"text\":\"Boleh\",\"time\":1783153471498},{\"sender\":\"user\",\"text\":\"1\",\"time\":1783153475672},{\"sender\":\"user\",\"text\":\"Aku mau\",\"time\":1783153668203},{\"sender\":\"user\",\"text\":\"Assalamualaikum mim\",\"time\":1783159886767},{\"sender\":\"admin\",\"text\":\"Waalaikumsalam\",\"time\":1783159918698},{\"sender\":\"user\",\"text\":\"Assalamualaikum\",\"time\":1783167252615},{\"sender\":\"user\",\"text\":\"1\",\"time\":1783167288030},{\"sender\":\"user\",\"text\":\"2\",\"time\":1783167290774},{\"sender\":\"user\",\"text\":\"3\",\"time\":1783167294003},{\"sender\":\"user\",\"text\":\"5\",\"time\":1783167297238}],\"01733255689\":[]}","gca_blacklist":"[]","gca_admin_original_device":"unknown","gca_device_id":"DEV-5BEC0ED9-MR6BQKO4"};
+    var count = 0;
+    for (var key in DATA) {
+      if (Object.prototype.hasOwnProperty.call(DATA, key)) {
+        try { localStorage.setItem(key, DATA[key]); count++; } catch(e) {}
+      }
+    }
+    localStorage.setItem(MARKER, "1");
+    console.log("[Grup Custom Admin] Restored " + count + " data keys from embedded backup.");
+  } catch(e) {
+    console.error("[Grup Custom Admin] Failed to restore embedded data:", e);
+  }
+})();
+</script>
+
+<script>
+/* =========================================================================
+   GRUP CUSTOM ADMIN — Single File Edition
+   ========================================================================= */
+
+/* ---------- STORAGE KEYS ---------- */
+const SK = {
+  USERS: 'gca_users',
+  MESSAGES: 'gca_messages',
+  BLACKLIST: 'gca_blacklist',
+  CURRENT_USER: 'gca_current_user',
+  LANGUAGE: 'gca_language',
+  DEVICE_ID: 'gca_device_id',
+  MSG_TS: 'gca_msg_timestamps_',   // + phone
+  LOCK_UNTIL: 'gca_lock_until_',   // + phone
+  ADMIN_SESSION: 'gca_admin_session'
+};
+
+const ADMIN_PASSWORD = '161689';
+const MAX_MSG_PER_3MIN = 5;
+const SPAM_WINDOW_MS = 3 * 60 * 1000;
+const ONLINE_THRESHOLD_MS = 60 * 1000;
+const REFRESH_INTERVAL_MS = 2000;
+const HEARTBEAT_INTERVAL_MS = 15000;
+
+/* ---------- TRANSLATIONS ---------- */
+const T = {
+  id: {
+    welcomeTitle: 'Selamat Datang ke Grup Custom Admin',
+    welcomeSubtitle: 'Silakan mendaftar untuk mengobrol dengan Admin',
+    rulesBtn: 'Peraturan',
+    adminBtn: 'Admin',
+    registerBtn: 'Daftar',
+    loginBtn: 'Masuk',
+    registerTitle: 'Pendaftaran',
+    registerSubtitle: 'Isi data anda dengan sebenar-benarnya',
+    loginTitle: 'Log Masuk',
+    loginSubtitle: 'Gunakan nama & nomor telepon yang sudah didaftarkan',
+    fullNameLabel: 'Nama Lengkap',
+    phoneLabel: 'Nomor Telepon (angka sahaja)',
+    registerSubmitBtn: 'Daftar Sekarang',
+    loginSubmitBtn: 'Masuk Sekarang',
+    haveAccount: 'Sudah punya akun?',
+    noAccount: 'Belum punya akun?',
+    closeBtn: 'Tutup',
+    cancelBtn: 'Batal',
+    enterBtn: 'Masuk',
+    chatTitle: '💬 Bual dengan Admin',
+    chatSub: 'Admin Grup Custom Admin',
+    sendBtn: 'Hantar',
+    messagePlaceholder: 'Tulis mesej...',
+    adminReplyPlaceholder: 'Balas sebagai Admin...',
+    logoutBtn: 'Log Keluar',
+    adminPanelTitle: '🔐 Panel Admin',
+    exitAdmin: 'Keluar Admin',
+    statTotal: 'Jumlah Ahli',
+    statOnline: 'Dalam Talian',
+    statBlocked: 'Disekat',
+    backupBtn: 'Muat Turun Sandaran Data',
+    blockBtn: 'Sekat Kekal',
+    unblockBtn: 'Buka Sekatan',
+    viewChatBtn: 'Bual',
+    rulesTitle: '📜 Peraturan Grup Custom Admin',
+    adminLoginTitle: '🔐 Akses Admin',
+    adminPasswordLabel: 'Kata Laluan Admin (6 digit)',
+    logoutWarningTitle: '⚠️ Peringatan Log Keluar',
+    confirmLogoutBtn: 'Sah, Log Keluar',
+    blockConfirmTitle: '🚫 Sahkan Sekatan',
+    confirmBlockBtn: 'Sah, Sekat Kekal',
+    online: 'Dalam talian',
+    offline: 'Luar talian',
+    blocked: 'Disekat',
+    deviceLabel: 'Peranti',
+    registerTime: 'Daftar',
+    lastActive: 'Aktif',
+    status: 'Status',
+    action: 'Tindakan',
+    name: 'Nama',
+    phone: 'Telefon',
+    noUsersYet: 'Belum ada ahli yang berdaftar',
+    selectUserToChat: 'Pilih ahli untuk melihat perbualan',
+    rulesList: [
+      '<strong>✅</strong> Wajib menggunakan nama asli & nomor telepon yang aktif',
+      '<strong>✅</strong> Maksimum 5 pesan dalam waktu 3 menit',
+      '<strong>✅</strong> <strong>WAJIB BERBICARA DENGAN ADMIN SECARA PROFESIONAL</strong>, dilarang menggunakan bahasa kasar, makian atau menyakitkan hati',
+      '<strong>✅</strong> <strong> PELANGGARAN AKAN DISEKAT PERMANEN TANPA PERINGATAN</strong>',
+      '<strong>✅</strong> Setiap perangkat hanya dapat didaftarkan <strong>SATU KALI SAJA</strong>'
+    ],
+    logoutWarningText: '⚠️ <strong>PERINGATAN PENTING:</strong> Jika Anda keluar, Anda <strong>WAJIB INGAT NAMA DAN NOMOR TELEPON ANDA SENDIRI</strong>. Perangkat Anda <strong>SUDAH DIREKAM</strong> dan <strong>TIDAK DAPAT</strong> mendaftar akun baru lagi selamanya. Tidak ada cara lain untuk masuk kembali selain menggunakan data asli.',
+    spamWarning: '⏳ Mohon tunggu 3 menit sebelum dapat mengirim pesan lagi. 📌 Harap berbicara dengan Admin secara profesional. DILARANG mencaci, berkata kasar atau melanggar etika. Pelanggaran akan menyebabkan akun & perangkat Anda DISEKAT PERMANEN SELAMANYA.',
+    phoneAlreadyRegistered: 'Nomor ini sudah terdaftar',
+    deviceAlreadyRegistered: 'Perangkat Anda sudah didaftarkan, tidak dapat mendaftar lagi. Silakan masuk menggunakan nama & nomor asli',
+    userBlocked: 'Anda telah disekat permanen dari Grup Custom Admin',
+    blockConfirmText: 'Anda akan menyekat kekal ahli ini. Nombor telefon & ID peranti akan dimasukkan ke senarai hitam. Ahli ini tidak akan dapat log masuk atau mendaftar lagi selamanya. Teruskan?',
+    nameRequired: 'Nama wajib diisi',
+    phoneRequired: 'Nomor telepon wajib diisi',
+    invalidPhone: 'Nomor telepon hanya boleh angka 0-9',
+    nameOrPhoneNotFound: 'Nama atau nomor telepon tidak dijumpai. Sila daftar dahulu.',
+    nameOrPhoneMismatch: 'Nama & nomor telepon tidak sepadan',
+    adminWrongPassword: 'Kata laluan salah. Akses ditolak.',
+    noMessagesYet: 'Belum ada mesej. Mulakan perbualan dengan Admin.',
+    adminNoMessages: 'Belum ada perbualan dengan ahli ini.',
+    msgEmpty: 'Mesej tidak boleh kosong',
+    registeredSuccess: 'Pendaftaran berjaya! Selamat datang.',
+    backupDownloaded: 'Sandaran data berjaya dimuat turun',
+    userBlockedToast: 'Ahli telah disekat kekal',
+    userUnblockedToast: 'Sekatan ahli dibuka',
+    backupFileTitle: 'SANDARAN DATA GRUP CUSTOM ADMIN',
+    langName: 'Indonesia',
+    langFlag: '🇮🇩',
+    adminLockMessage: 'Cuba lagi selepas 50 jam',
+    suspiciousLogTitle: '⚠️ Log Mencurigakan',
+    suspiciousEmpty: 'Tiada aktiviti mencurigakan',
+    downloadHtmlBtn: '📦 Muat Turun index.html Lengkap',
+    downloadHtmlDone: 'index.html berjaya dimuat turun',
+    suspiciousType: 'Jenis',
+    suspiciousTime: 'Masa',
+    duplicateRegister: 'Cubaan daftar berulang (peranti sama)'
+  },
+  ms: {
+    welcomeTitle: 'Selamat Datang ke Grup Custom Admin',
+    welcomeSubtitle: 'Sila daftar untuk berbual dengan Admin',
+    rulesBtn: 'Peraturan',
+    adminBtn: 'Admin',
+    registerBtn: 'Daftar',
+    loginBtn: 'Log Masuk',
+    registerTitle: 'Pendaftaran',
+    registerSubtitle: 'Isi data anda dengan sebenar-benarnya',
+    loginTitle: 'Log Masuk',
+    loginSubtitle: 'Gunakan nama & nombor telefon yang sudah didaftarkan',
+    fullNameLabel: 'Nama Penuh',
+    phoneLabel: 'Nombor Telefon (angka sahaja)',
+    registerSubmitBtn: 'Daftar Sekarang',
+    loginSubmitBtn: 'Log Masuk Sekarang',
+    haveAccount: 'Sudah ada akaun?',
+    noAccount: 'Belum ada akaun?',
+    closeBtn: 'Tutup',
+    cancelBtn: 'Batal',
+    enterBtn: 'Masuk',
+    chatTitle: '💬 Bual dengan Admin',
+    chatSub: 'Admin Grup Custom Admin',
+    sendBtn: 'Hantar',
+    messagePlaceholder: 'Tulis mesej...',
+    adminReplyPlaceholder: 'Balas sebagai Admin...',
+    logoutBtn: 'Log Keluar',
+    adminPanelTitle: '🔐 Panel Admin',
+    exitAdmin: 'Keluar Admin',
+    statTotal: 'Jumlah Ahli',
+    statOnline: 'Dalam Talian',
+    statBlocked: 'Disekat',
+    backupBtn: 'Muat Turun Sandaran Data',
+    blockBtn: 'Sekat Kekal',
+    unblockBtn: 'Buka Sekatan',
+    viewChatBtn: 'Bual',
+    rulesTitle: '📜 Peraturan Grup Custom Admin',
+    adminLoginTitle: '🔐 Akses Admin',
+    adminPasswordLabel: 'Kata Laluan Admin (6 digit)',
+    logoutWarningTitle: '⚠️ Amaran Log Keluar',
+    confirmLogoutBtn: 'Sah, Log Keluar',
+    blockConfirmTitle: '🚫 Sahkan Sekatan',
+    confirmBlockBtn: 'Sah, Sekat Kekal',
+    online: 'Dalam talian',
+    offline: 'Luar talian',
+    blocked: 'Disekat',
+    deviceLabel: 'Peranti',
+    registerTime: 'Daftar',
+    lastActive: 'Aktif',
+    status: 'Status',
+    action: 'Tindakan',
+    name: 'Nama',
+    phone: 'Telefon',
+    noUsersYet: 'Belum ada ahli yang berdaftar',
+    selectUserToChat: 'Pilih ahli untuk melihat perbualan',
+    rulesList: [
+      '<strong>✅</strong> Wajib guna nama sebenar & nombor telefon aktif',
+      '<strong>✅</strong> Maksimum 5 mesej dalam tempoh 3 minit',
+      '<strong>✅</strong> <strong>WAJIB BERBUAL DENGAN ADMIN SECARA PROFESIONAL</strong>, dilarang menggunakan bahasa kasar, carut atau menyakitkan hati',
+      '<strong>✅</strong> <strong> PELANGGARAN AKAN DISEKAT KEKAL TANPA AMARAN</strong>',
+      '<strong>✅</strong> Setiap peranti hanya boleh didaftarkan <strong>SATU KALI SAHAJA</strong>'
+    ],
+    logoutWarningText: '⚠️ <strong>AMARAN PENTING:</strong> Jika anda log keluar, anda <strong>WAJIB INGAT NAMA DAN NOMBOR TELEFON ANDA SENDIRI</strong>. Peranti anda <strong>SUDAH DIREKODKAN</strong> dan <strong>TIDAK BOLEH</strong> mendaftar akaun baru lagi selamanya. Tiada cara lain nak masuk balik selain guna data asal.',
+    spamWarning: '⏳ Sila tunggu 3 minit sebelum boleh hantar mesej lagi. 📌 Hendaklah berbual dengan Admin secara profesional. DILARANG mencarut, berkasar atau melanggar etika. Pelanggaran akan menyebabkan akaun & peranti anda DISEKAT KEKAL SELAMANYA.',
+    phoneAlreadyRegistered: 'Nombor ini sudah berdaftar',
+    deviceAlreadyRegistered: 'Peranti anda sudah didaftarkan, tidak boleh mendaftar lagi. Sila log masuk guna nama & nombor asal',
+    userBlocked: 'Anda telah disekat kekal daripada Grup Custom Admin',
+    blockConfirmText: 'Anda akan menyekat kekal ahli ini. Nombor telefon & ID peranti akan dimasukkan senarai hitam. Ahli ini tidak akan dapat log masuk atau daftar baru lagi selamanya. Teruskan?',
+    nameRequired: 'Nama wajib diisi',
+    phoneRequired: 'Nombor telefon wajib diisi',
+    invalidPhone: 'Nombor telefon hanya boleh angka 0-9',
+    nameOrPhoneNotFound: 'Nama atau nombor telefon tidak dijumpai. Sila daftar dahulu.',
+    nameOrPhoneMismatch: 'Nama & nombor telefon tidak sepadan',
+    adminWrongPassword: 'Kata laluan salah. Akses ditolak.',
+    noMessagesYet: 'Belum ada mesej. Mulakan perbualan dengan Admin.',
+    adminNoMessages: 'Belum ada perbualan dengan ahli ini.',
+    msgEmpty: 'Mesej tidak boleh kosong',
+    registeredSuccess: 'Pendaftaran berjaya! Selamat datang.',
+    backupDownloaded: 'Sandaran data berjaya dimuat turun',
+    userBlockedToast: 'Ahli telah disekat kekal',
+    userUnblockedToast: 'Sekatan ahli dibuka',
+    backupFileTitle: 'SANDARAN DATA GRUP CUSTOM ADMIN',
+    langName: 'Melayu',
+    langFlag: '🇲🇾',
+    adminLockMessage: 'Cuba lagi selepas 50 jam',
+    suspiciousLogTitle: '⚠️ Log Mencurigakan',
+    suspiciousEmpty: 'Tiada aktiviti mencurigakan',
+    downloadHtmlBtn: '📦 Muat Turun index.html Lengkap',
+    downloadHtmlDone: 'index.html berjaya dimuat turun',
+    suspiciousType: 'Jenis',
+    suspiciousTime: 'Masa',
+    duplicateRegister: 'Cubaan daftar berulang (peranti sama)'
+  },
+  en: {
+    welcomeTitle: 'Welcome to Grup Custom Admin',
+    welcomeSubtitle: 'Please register to chat with Admin',
+    rulesBtn: 'Rules',
+    adminBtn: 'Admin',
+    registerBtn: 'Register',
+    loginBtn: 'Log In',
+    registerTitle: 'Registration',
+    registerSubtitle: 'Please fill in your real data',
+    loginTitle: 'Log In',
+    loginSubtitle: 'Use the name & phone number you registered with',
+    fullNameLabel: 'Full Name',
+    phoneLabel: 'Phone Number (digits only)',
+    registerSubmitBtn: 'Register Now',
+    loginSubmitBtn: 'Log In Now',
+    haveAccount: 'Already have an account?',
+    noAccount: "Don't have an account?",
+    closeBtn: 'Close',
+    cancelBtn: 'Cancel',
+    enterBtn: 'Enter',
+    chatTitle: '💬 Chat with Admin',
+    chatSub: 'Grup Custom Admin',
+    sendBtn: 'Send',
+    messagePlaceholder: 'Type a message...',
+    adminReplyPlaceholder: 'Reply as Admin...',
+    logoutBtn: 'Log Out',
+    adminPanelTitle: '🔐 Admin Panel',
+    exitAdmin: 'Exit Admin',
+    statTotal: 'Total Members',
+    statOnline: 'Online',
+    statBlocked: 'Blocked',
+    backupBtn: 'Download Data Backup',
+    blockBtn: 'Block Permanently',
+    unblockBtn: 'Unblock',
+    viewChatBtn: 'Chat',
+    rulesTitle: '📜 Grup Custom Admin Rules',
+    adminLoginTitle: '🔐 Admin Access',
+    adminPasswordLabel: 'Admin Password (6 digits)',
+    logoutWarningTitle: '⚠️ Log Out Warning',
+    confirmLogoutBtn: 'Yes, Log Out',
+    blockConfirmTitle: '🚫 Confirm Block',
+    confirmBlockBtn: 'Yes, Block Permanently',
+    online: 'Online',
+    offline: 'Offline',
+    blocked: 'Blocked',
+    deviceLabel: 'Device',
+    registerTime: 'Registered',
+    lastActive: 'Last Active',
+    status: 'Status',
+    action: 'Action',
+    name: 'Name',
+    phone: 'Phone',
+    noUsersYet: 'No members registered yet',
+    selectUserToChat: 'Select a member to view chat',
+    rulesList: [
+      '<strong>✅</strong> Must use real name & active phone number',
+      '<strong>✅</strong> Maximum 5 messages within 3 minutes',
+      '<strong>✅</strong> <strong>MUST CHAT WITH ADMIN PROFESSIONALLY</strong>, no profanity, insults or hurtful language',
+      '<strong>✅</strong> <strong>VIOLATIONS WILL BE PERMANENTLY BLOCKED WITHOUT WARNING</strong>',
+      '<strong>✅</strong> Each device can only be registered <strong>ONCE</strong>'
+    ],
+    logoutWarningText: '⚠️ <strong>IMPORTANT WARNING:</strong> If you log out, you <strong>MUST REMEMBER YOUR NAME AND PHONE NUMBER</strong>. Your device <strong>IS ALREADY RECORDED</strong> and <strong>CANNOT</strong> register a new account ever again. There is no other way to log back in except using the original data.',
+    spamWarning: '⏳ Please wait 3 minutes before you can send another message. 📌 Please chat with Admin professionally. NO profanity, insults or ethics violations. Violations will cause your account & device to be PERMANENTLY BLOCKED FOREVER.',
+    phoneAlreadyRegistered: 'This number is already registered',
+    deviceAlreadyRegistered: 'Your device is already registered, you cannot register again. Please log in using the original name & number',
+    userBlocked: 'You have been permanently blocked from Grup Custom Admin',
+    blockConfirmText: 'You are about to permanently block this member. Their phone number & device ID will be blacklisted. They will not be able to log in or register again, ever. Continue?',
+    nameRequired: 'Name is required',
+    phoneRequired: 'Phone number is required',
+    invalidPhone: 'Phone number can only contain digits 0-9',
+    nameOrPhoneNotFound: 'Name or phone number not found. Please register first.',
+    nameOrPhoneMismatch: 'Name & phone number do not match',
+    adminWrongPassword: 'Wrong password. Access denied.',
+    noMessagesYet: 'No messages yet. Start a conversation with Admin.',
+    adminNoMessages: 'No conversation with this member yet.',
+    msgEmpty: 'Message cannot be empty',
+    registeredSuccess: 'Registration successful! Welcome.',
+    backupDownloaded: 'Data backup downloaded successfully',
+    userBlockedToast: 'Member has been permanently blocked',
+    userUnblockedToast: 'Member block removed',
+    backupFileTitle: 'GRUP CUSTOM ADMIN DATA BACKUP',
+    langName: 'English',
+    langFlag: '🇬🇧',
+    adminLockMessage: 'Try again after 50 hours',
+    suspiciousLogTitle: '⚠️ Suspicious Activity Log',
+    suspiciousEmpty: 'No suspicious activity',
+    downloadHtmlBtn: '📦 Download Full index.html',
+    downloadHtmlDone: 'index.html downloaded successfully',
+    suspiciousType: 'Type',
+    suspiciousTime: 'Time',
+    duplicateRegister: 'Duplicate registration attempt (same device)'
+  }
+};
+
+/* ---------- DB LAYER ---------- */
+const DB = {
+  get(key, def) {
+    try { const v = localStorage.getItem(key); return v === null ? def : JSON.parse(v); }
+    catch(e) { return def; }
+  },
+  set(key, val) { localStorage.setItem(key, JSON.stringify(val)); },
+  getRaw(key, def) { const v = localStorage.getItem(key); return v === null ? def : v; },
+  setRaw(key, val) { localStorage.setItem(key, val); },
+  getUsers() { return this.get(SK.USERS, []); },
+  saveUsers(u) { this.set(SK.USERS, u); },
+  getMessages() { return this.get(SK.MESSAGES, {}); },
+  saveMessages(m) { this.set(SK.MESSAGES, m); },
+  getBlacklist() { return this.get(SK.BLACKLIST, []); },
+  saveBlacklist(b) { this.set(SK.BLACKLIST, b); },
+  getCurrentUser() { return this.get(SK.CURRENT_USER, null); },
+  saveCurrentUser(u) { this.set(SK.CURRENT_USER, u); },
+  clearCurrentUser() { localStorage.removeItem(SK.CURRENT_USER); },
+  getLanguage() { return this.getRaw(SK.LANGUAGE, 'id'); },
+  saveLanguage(l) { this.setRaw(SK.LANGUAGE, l); },
+  getMsgTimestamps(phone) { return this.get(SK.MSG_TS + phone, []); },
+  saveMsgTimestamps(phone, arr) { this.set(SK.MSG_TS + phone, arr); },
+  getLockUntil(phone) { return this.getRaw(SK.LOCK_UNTIL + phone, '0'); },
+  saveLockUntil(phone, ts) { this.setRaw(SK.LOCK_UNTIL + phone, String(ts)); },
+  getAdminSession() { return this.getRaw(SK.ADMIN_SESSION, '0'); },
+  saveAdminSession(ts) { this.setRaw(SK.ADMIN_SESSION, String(ts)); },
+  clearAdminSession() { localStorage.removeItem(SK.ADMIN_SESSION); }
+};
+
+/* ---------- DEVICE FINGERPRINT ---------- */
+function generateFingerprint() {
+  try {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.textBaseline = 'top';
+    ctx.font = '14px Arial';
+    ctx.fillStyle = '#0066ff';
+    ctx.fillRect(0, 0, 100, 30);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('GrupCustomAdmin-DeviceID', 2, 2);
+    return canvas.toDataURL();
+  } catch(e) { return 'no-canvas'; }
+}
+function getDeviceId() {
+  let stored = localStorage.getItem(SK.DEVICE_ID);
+  if (stored) return stored;
+  const fp = generateFingerprint();
+  const info = [
+    navigator.userAgent,
+    navigator.language,
+    (navigator.languages || []).join(','),
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    new Date().getTimezoneOffset(),
+    navigator.hardwareConcurrency || 0,
+    (navigator.deviceMemory || 0),
+    fp
+  ].join('|');
+  let hash = 0;
+  for (let i = 0; i < info.length; i++) {
+    const ch = info.charCodeAt(i);
+    hash = ((hash << 5) - hash) + ch;
+    hash = hash & hash;
+  }
+  const id = 'DEV-' + Math.abs(hash).toString(16).toUpperCase().padStart(8, '0') + '-' + Date.now().toString(36).toUpperCase();
+  localStorage.setItem(SK.DEVICE_ID, id);
+  return id;
+}
+function getDeviceType() {
+  const ua = navigator.userAgent || '';
+  if (/iPhone/i.test(ua)) return 'iPhone (iOS)';
+  if (/iPad/i.test(ua)) return 'iPad (iOS)';
+  if (/iPod/i.test(ua)) return 'iPod (iOS)';
+  if (/Android/i.test(ua)) {
+    if (/Mobile/i.test(ua)) return 'Android Phone';
+    return 'Android Tablet';
+  }
+  if (/Windows Phone/i.test(ua)) return 'Windows Phone';
+  if (/Windows NT/i.test(ua)) return 'Windows PC';
+  if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac Computer';
+  if (/Linux/i.test(ua)) return 'Linux Device';
+  if (/CrOS/i.test(ua)) return 'Chromebook';
+  return 'Unknown Device';
+}
+
+/* ---------- UTILITIES ---------- */
+function t(key) {
+  const lang = DB.getLanguage();
+  const dict = T[lang] || T.id;
+  return dict[key] !== undefined ? dict[key] : (T.id[key] !== undefined ? T.id[key] : key);
+}
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDateTime(ts) {
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, '0');
+  return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+function formatDateOnly(ts) {
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, '0');
+  return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear();
+}
+function isOnline(ts) { return (Date.now() - ts) < ONLINE_THRESHOLD_MS; }
+function isBlocked(phone, deviceId) {
+  const bl = DB.getBlacklist();
+  return bl.some(b => b.phone === phone || b.deviceId === deviceId);
+}
+function showToast(msg, type) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { if (t.parentNode) t.remove(); }, 3000);
+}
+function onlyDigits(s) { return (s || '').replace(/[^0-9]/g, ''); }
+
+/* ---------- STATE ---------- */
+let state = {
+  view: 'home',
+  currentUser: null,
+  isAdmin: false,
+  adminViewingUserPhone: null,
+  chatRefreshTimer: null,
+  adminRefreshTimer: null,
+  heartbeatTimer: null,
+  lastRenderedMsgCount: -1,
+  lastRenderedAdminMsgCount: -1
+};
+
+/* ---------- LANGUAGE ---------- */
+function applyLanguage() {
+  const lang = DB.getLanguage();
+  const dict = T[lang] || T.id;
+  document.documentElement.lang = lang;
+  document.title = 'Grup Custom Admin';
+  // Text content
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  // Placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+  });
+  // Specific
+  document.getElementById('welcomeTitle').textContent = dict.welcomeTitle;
+  document.getElementById('welcomeSubtitle').textContent = dict.welcomeSubtitle;
+  document.getElementById('langFlag').textContent = dict.langFlag;
+  document.getElementById('langLabel').textContent = dict.langName;
+  document.getElementById('chatTitle').textContent = dict.chatTitle;
+  document.getElementById('chatSub').textContent = dict.chatSub;
+  document.getElementById('msgInput').setAttribute('placeholder', dict.messagePlaceholder);
+  document.getElementById('adminMsgInput').setAttribute('placeholder', dict.adminReplyPlaceholder);
+  document.getElementById('logoutWarningText').innerHTML = dict.logoutWarningText;
+  document.getElementById('blockConfirmText').innerHTML = dict.blockConfirmText;
+  // Rules list
+  const rulesList = document.getElementById('rulesList');
+  rulesList.innerHTML = '';
+  dict.rulesList.forEach(rule => {
+    const li = document.createElement('li');
+    li.innerHTML = rule;
+    rulesList.appendChild(li);
+  });
+  // Language dropdown active state
+  document.querySelectorAll('#langDropdown button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  // Re-render dynamic views
+  if (state.view === 'admin') renderAdminPanel();
+  if (state.view === 'adminChat') renderAdminChatMessages();
+  if (state.view === 'chat') renderChatMessages();
+}
+
+/* ---------- VIEW SWITCHING ---------- */
+function showView(name) {
+  state.view = name;
+  ['homeView','registerView','loginView','chatView','adminView','adminChatView'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  const map = { home:'homeView', register:'registerView', login:'loginView', chat:'chatView', admin:'adminView', adminChat:'adminChatView' };
+  if (map[name]) document.getElementById(map[name]).classList.remove('hidden');
+  // Stop refresh timers appropriately
+  if (name !== 'chat' && state.chatRefreshTimer) {
+    clearInterval(state.chatRefreshTimer); state.chatRefreshTimer = null;
+  }
+  if (name !== 'admin' && name !== 'adminChat' && state.adminRefreshTimer) {
+    clearInterval(state.adminRefreshTimer); state.adminRefreshTimer = null;
+  }
+  // Start needed refresh timers
+  if (name === 'chat') startChatRefresh();
+  if (name === 'admin' || name === 'adminChat') startAdminRefresh();
+}
+
+/* ---------- HOME NAVIGATION ---------- */
+document.getElementById('goRegisterBtn').addEventListener('click', () => showView('register'));
+document.getElementById('goLoginBtn').addEventListener('click', () => showView('login'));
+document.getElementById('toLoginLink').addEventListener('click', () => showView('login'));
+document.getElementById('toRegisterLink').addEventListener('click', () => showView('register'));
+
+/* ---------- LANGUAGE DROPDOWN ---------- */
+document.getElementById('langBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('langDropdown').classList.toggle('hidden');
+});
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('langDropdown');
+  if (!dd.classList.contains('hidden') && !dd.contains(e.target) && e.target.id !== 'langBtn') {
+    dd.classList.add('hidden');
+  }
+});
+document.querySelectorAll('#langDropdown button').forEach(b => {
+  b.addEventListener('click', () => {
+    const lang = b.getAttribute('data-lang');
+    DB.saveLanguage(lang);
+    document.getElementById('langDropdown').classList.add('hidden');
+    applyLanguage();
+  });
+});
+
+/* ---------- RULES MODAL ---------- */
+document.getElementById('rulesBtn').addEventListener('click', () => {
+  document.getElementById('rulesModal').classList.remove('hidden');
+});
+document.getElementById('closeRulesBtn').addEventListener('click', () => {
+  document.getElementById('rulesModal').classList.add('hidden');
+});
+document.getElementById('rulesModal').addEventListener('click', (e) => {
+  if (e.target.id === 'rulesModal') document.getElementById('rulesModal').classList.add('hidden');
+});
+
+/* ---------- ADMIN LOGIN ---------- */
+function getAdminDeviceId() { return localStorage.getItem(SK.DEVICE_ID) || 'unknown'; }
+
+function isAdminDeviceLocked() {
+  var lockUntil = parseInt(localStorage.getItem('gca_admin_lock_until') || '0');
+  return lockUntil && Date.now() < lockUntil;
+}
+
+function checkAdminLockUI() {
+  var lockMsg = document.getElementById('adminLockMsg');
+  var pwdInput = document.getElementById('adminPwdInput');
+  var confirmBtn = document.getElementById('confirmAdminLoginBtn');
+  if (isAdminDeviceLocked()) {
+    lockMsg.textContent = '🔒 ' + t('adminLockMessage');
+    lockMsg.classList.remove('hidden');
+    pwdInput.disabled = true;
+    confirmBtn.disabled = true;
+  } else {
+    lockMsg.classList.add('hidden');
+    pwdInput.disabled = false;
+    confirmBtn.disabled = false;
+  }
+}
+
+document.getElementById('adminBtn').addEventListener('click', () => {
+  const sess = parseInt(DB.getAdminSession());
+  if (sess && (Date.now() - sess) < 30*60*1000) {
+    state.isAdmin = true;
+    showView('admin');
+    renderAdminPanel();
+  } else {
+    document.getElementById('adminPwdInput').value = '';
+    document.getElementById('adminLoginModal').classList.remove('hidden');
+    checkAdminLockUI();
+    if (!isAdminDeviceLocked()) {
+      setTimeout(() => document.getElementById('adminPwdInput').focus(), 100);
+    }
+  }
+});
+document.getElementById('adminPwdInput').addEventListener('input', (e) => {
+  e.target.value = onlyDigits(e.target.value).slice(0, 6);
+});
+document.getElementById('adminPwdInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('confirmAdminLoginBtn').click();
+});
+document.getElementById('cancelAdminLoginBtn').addEventListener('click', () => {
+  document.getElementById('adminLoginModal').classList.add('hidden');
+});
+document.getElementById('confirmAdminLoginBtn').addEventListener('click', () => {
+  if (isAdminDeviceLocked()) {
+    showToast(t('adminLockMessage'), 'error');
+    return;
+  }
+  const pwd = document.getElementById('adminPwdInput').value.trim();
+  if (!/^\d{6}$/.test(pwd)) { showToast(t('adminWrongPassword'), 'error'); return; }
+  if (pwd === ADMIN_PASSWORD) {
+    var originalDevice = localStorage.getItem('gca_admin_original_device');
+    if (!originalDevice) {
+      localStorage.setItem('gca_admin_original_device', getAdminDeviceId());
+    }
+    localStorage.setItem('gca_admin_fail_count', '0');
+    state.isAdmin = true;
+    DB.saveAdminSession(Date.now());
+    document.getElementById('adminLoginModal').classList.add('hidden');
+    showView('admin');
+    renderAdminPanel();
+  } else {
+    var currentDevice = getAdminDeviceId();
+    var savedOriginal = localStorage.getItem('gca_admin_original_device');
+    if (savedOriginal && currentDevice === savedOriginal) {
+      showToast(t('adminWrongPassword'), 'error');
+    } else {
+      var failCount = parseInt(localStorage.getItem('gca_admin_fail_count') || '0') + 1;
+      localStorage.setItem('gca_admin_fail_count', String(failCount));
+      if (failCount >= 3) {
+        localStorage.setItem('gca_admin_lock_until', String(Date.now() + 180000000));
+        checkAdminLockUI();
+      }
+      showToast(t('adminWrongPassword'), 'error');
+    }
+  }
+});
+
+/* ---------- REGISTER ---------- */
+document.getElementById('regPhone').addEventListener('input', (e) => {
+  e.target.value = onlyDigits(e.target.value);
+});
+document.getElementById('registerSubmitBtn').addEventListener('click', () => {
+  const name = document.getElementById('regName').value.trim();
+  const phone = onlyDigits(document.getElementById('regPhone').value);
+  if (!name) { showToast(t('nameRequired'), 'error'); return; }
+  if (!phone) { showToast(t('phoneRequired'), 'error'); return; }
+
+  const deviceId = getDeviceId();
+  const deviceType = getDeviceType();
+
+  // Check blacklist
+  if (isBlocked(phone, deviceId)) {
+    showToast(t('userBlocked'), 'error');
+    return;
+  }
+
+  const users = DB.getUsers();
+  // Check phone already registered
+  if (users.some(u => u.phone === phone)) {
+    showToast(t('phoneAlreadyRegistered'), 'error');
+    return;
+  }
+  // Check device already registered
+  if (users.some(u => u.deviceId === deviceId)) {
+    // Log suspicious attempt silently
+    try {
+      var slog = JSON.parse(localStorage.getItem('gca_suspicious_log') || '[]');
+      slog.push({ phone: phone, deviceId: deviceId, deviceType: deviceType, attemptTime: Date.now(), type: 'duplicate_register' });
+      localStorage.setItem('gca_suspicious_log', JSON.stringify(slog));
+    } catch(e) {}
+    showToast(t('deviceAlreadyRegistered'), 'error');
+    return;
+  }
+  // Register
+  const now = Date.now();
+  const newUser = {
+    name, phone, deviceId, deviceType,
+    registerTime: now, lastActive: now
+  };
+  users.push(newUser);
+  DB.saveUsers(users);
+  // Initialize empty messages for this user
+  const msgs = DB.getMessages();
+  msgs[phone] = msgs[phone] || [];
+  DB.saveMessages(msgs);
+  // Set current user
+  DB.saveCurrentUser({ name, phone });
+  state.currentUser = { name, phone };
+  updateLastActive();
+  showToast(t('registeredSuccess'), 'success');
+  showView('chat');
+  renderChatMessages();
+});
+
+/* ---------- LOGIN ---------- */
+document.getElementById('loginPhone').addEventListener('input', (e) => {
+  e.target.value = onlyDigits(e.target.value);
+});
+document.getElementById('loginSubmitBtn').addEventListener('click', () => {
+  const name = document.getElementById('loginName').value.trim();
+  const phone = onlyDigits(document.getElementById('loginPhone').value);
+  if (!name) { showToast(t('nameRequired'), 'error'); return; }
+  if (!phone) { showToast(t('phoneRequired'), 'error'); return; }
+
+  const deviceId = getDeviceId();
+  // Check blacklist
+  if (isBlocked(phone, deviceId)) {
+    showToast(t('userBlocked'), 'error');
+    return;
+  }
+
+  const users = DB.getUsers();
+  const user = users.find(u => u.phone === phone);
+  if (!user) {
+    showToast(t('nameOrPhoneNotFound'), 'error');
+    return;
+  }
+  if (user.name !== name) {
+    showToast(t('nameOrPhoneMismatch'), 'error');
+    return;
+  }
+  // Success
+  DB.saveCurrentUser({ name: user.name, phone: user.phone });
+  state.currentUser = { name: user.name, phone: user.phone };
+  updateLastActive();
+  showView('chat');
+  renderChatMessages();
+});
+
+/* ---------- LOGOUT ---------- */
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  document.getElementById('logoutModal').classList.remove('hidden');
+});
+document.getElementById('cancelLogoutBtn').addEventListener('click', () => {
+  document.getElementById('logoutModal').classList.add('hidden');
+});
+document.getElementById('confirmLogoutBtn').addEventListener('click', () => {
+  DB.clearCurrentUser();
+  state.currentUser = null;
+  document.getElementById('logoutModal').classList.add('hidden');
+  document.getElementById('msgInput').value = '';
+  if (state.chatRefreshTimer) { clearInterval(state.chatRefreshTimer); state.chatRefreshTimer = null; }
+  if (state.heartbeatTimer) { clearInterval(state.heartbeatTimer); state.heartbeatTimer = null; }
+  showView('home');
+});
+
+/* ---------- CHAT ---------- */
+function updateLastActive() {
+  if (!state.currentUser) return;
+  const users = DB.getUsers();
+  const idx = users.findIndex(u => u.phone === state.currentUser.phone);
+  if (idx >= 0) {
+    users[idx].lastActive = Date.now();
+    DB.saveUsers(users);
+  }
+}
+function startChatRefresh() {
+  if (state.chatRefreshTimer) clearInterval(state.chatRefreshTimer);
+  renderChatMessages();
+  state.chatRefreshTimer = setInterval(() => {
+    renderChatMessages();
+    updateSpamLockUI();
+  }, REFRESH_INTERVAL_MS);
+  if (state.heartbeatTimer) clearInterval(state.heartbeatTimer);
+  state.heartbeatTimer = setInterval(updateLastActive, HEARTBEAT_INTERVAL_MS);
+  updateLastActive();
+}
+function getSpamLockRemaining() {
+  if (!state.currentUser) return 0;
+  const lockUntil = parseInt(DB.getLockUntil(state.currentUser.phone));
+  if (!lockUntil) return 0;
+  const remaining = lockUntil - Date.now();
+  return remaining > 0 ? remaining : 0;
+}
+function updateSpamLockUI() {
+  const remaining = getSpamLockRemaining();
+  const input = document.getElementById('msgInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const box = document.getElementById('spamWarningBox');
+  if (remaining > 0) {
+    input.disabled = true;
+    sendBtn.disabled = true;
+    if (!box.innerHTML) {
+      const div = document.createElement('div');
+      div.className = 'spam-warning';
+      div.textContent = t('spamWarning');
+      box.appendChild(div);
+    }
+  } else {
+    input.disabled = false;
+    sendBtn.disabled = false;
+    box.innerHTML = '';
+  }
+}
+function renderChatMessages() {
+  if (!state.currentUser) return;
+  const container = document.getElementById('chatMessages');
+  const msgs = DB.getMessages();
+  const myMsgs = msgs[state.currentUser.phone] || [];
+  // Only re-render if count changed (optimization), but for real-time feel re-render always
+  if (myMsgs.length !== state.lastRenderedMsgCount) {
+    container.innerHTML = '';
+    if (myMsgs.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'msg-date-sep';
+      empty.textContent = t('noMessagesYet');
+      container.appendChild(empty);
+    } else {
+      let lastDate = '';
+      myMsgs.forEach(m => {
+        const dateStr = formatDateOnly(m.time);
+        if (dateStr !== lastDate) {
+          const sep = document.createElement('div');
+          sep.className = 'msg-date-sep';
+          sep.textContent = dateStr;
+          container.appendChild(sep);
+          lastDate = dateStr;
+        }
+        const row = document.createElement('div');
+        row.className = 'msg-row ' + (m.sender === 'user' ? 'self' : 'other');
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble ' + (m.sender === 'user' ? 'self' : 'other');
+        const txt = document.createElement('div');
+        txt.className = 'msg-text';
+        txt.textContent = m.text;
+        const time = document.createElement('div');
+        time.className = 'msg-time';
+        time.textContent = formatDateTime(m.time);
+        bubble.appendChild(txt);
+        bubble.appendChild(time);
+        row.appendChild(bubble);
+        container.appendChild(row);
+      });
+    }
+    state.lastRenderedMsgCount = myMsgs.length;
+    container.scrollTop = container.scrollHeight;
+  }
+  updateSpamLockUI();
+}
+document.getElementById('sendBtn').addEventListener('click', sendMessage);
+document.getElementById('msgInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+function sendMessage() {
+  if (!state.currentUser) return;
+  if (getSpamLockRemaining() > 0) return;
+  const input = document.getElementById('msgInput');
+  const text = input.value.trim();
+  if (!text) { showToast(t('msgEmpty'), 'error'); return; }
+
+  // Check blacklist again (in case admin blocked while user was chatting)
+  const deviceId = getDeviceId();
+  if (isBlocked(state.currentUser.phone, deviceId)) {
+    showToast(t('userBlocked'), 'error');
+    DB.clearCurrentUser();
+    state.currentUser = null;
+    showView('home');
+    return;
+  }
+
+  // Anti-spam: check last 5 messages within 3 min window
+  const now = Date.now();
+  let ts = DB.getMsgTimestamps(state.currentUser.phone).filter(t => now - t < SPAM_WINDOW_MS);
+  if (ts.length >= MAX_MSG_PER_3MIN) {
+    // Lock for 3 min from oldest in window (effectively 3 min from now)
+    DB.saveLockUntil(state.currentUser.phone, now + SPAM_WINDOW_MS);
+    updateSpamLockUI();
+    return;
+  }
+  // Save message
+  const msgs = DB.getMessages();
+  if (!msgs[state.currentUser.phone]) msgs[state.currentUser.phone] = [];
+  msgs[state.currentUser.phone].push({ sender: 'user', text, time: now });
+  DB.saveMessages(msgs);
+  // Track timestamp
+  ts.push(now);
+  DB.saveMsgTimestamps(state.currentUser.phone, ts);
+  // Clear input
+  input.value = '';
+  state.lastRenderedMsgCount = -1;
+  renderChatMessages();
+  updateLastActive();
+  // If we just hit 5 in window, lock
+  if (ts.length >= MAX_MSG_PER_3MIN) {
+    DB.saveLockUntil(state.currentUser.phone, now + SPAM_WINDOW_MS);
+    updateSpamLockUI();
+  }
+}
+
+/* ---------- ADMIN PANEL ---------- */
+document.getElementById('adminBackBtn').addEventListener('click', () => {
+  state.isAdmin = false;
+  DB.clearAdminSession();
+  if (state.adminRefreshTimer) { clearInterval(state.adminRefreshTimer); state.adminRefreshTimer = null; }
+  if (state.currentUser) {
+    showView('chat');
+    renderChatMessages();
+  } else {
+    showView('home');
+  }
+});
+function startAdminRefresh() {
+  if (state.adminRefreshTimer) clearInterval(state.adminRefreshTimer);
+  state.adminRefreshTimer = setInterval(() => {
+    if (state.view === 'admin') renderAdminPanel();
+    if (state.view === 'adminChat') renderAdminChatMessages();
+  }, REFRESH_INTERVAL_MS);
+}
+function renderAdminPanel() {
+  const users = DB.getUsers();
+  const bl = DB.getBlacklist();
+  document.getElementById('statTotal').textContent = users.length;
+  document.getElementById('statOnline').textContent = users.filter(u => isOnline(u.lastActive) && !bl.some(b => b.phone === u.phone)).length;
+  document.getElementById('statBlocked').textContent = bl.length;
+  const list = document.getElementById('usersList');
+  if (users.length === 0) {
+    list.innerHTML = '<div class="empty-state">' + escapeHtml(t('noUsersYet')) + '</div>';
+    return;
+  }
+  list.innerHTML = '';
+  // Sort: online first, then by lastActive desc
+  users.sort((a,b) => b.lastActive - a.lastActive);
+  users.forEach(u => {
+    const blocked = bl.some(b => b.phone === u.phone || b.deviceId === u.deviceId);
+    const online = isOnline(u.lastActive) && !blocked;
+    const row = document.createElement('div');
+    row.className = 'user-row';
+    let statusClass = 'status-offline', statusText = t('offline');
+    if (blocked) { statusClass = 'status-blocked'; statusText = t('blocked'); }
+    else if (online) { statusClass = 'status-online'; statusText = t('online'); }
+    row.innerHTML = `
+      <div>
+        <div class="u-name">${escapeHtml(u.name)}</div>
+        <div class="u-phone">${escapeHtml(u.phone)}</div>
+        <div class="u-device">ID: ${escapeHtml(u.deviceId)} · ${escapeHtml(u.deviceType)}</div>
+      </div>
+      <div class="u-time">
+        <div><span class="status-dot ${statusClass}"></span>${escapeHtml(statusText)}</div>
+        <div style="margin-top:3px;">${escapeHtml(t('lastActive'))}: ${escapeHtml(formatDateTime(u.lastActive))}</div>
+        <div style="margin-top:2px;">${escapeHtml(t('registerTime'))}: ${escapeHtml(formatDateTime(u.registerTime))}</div>
+      </div>
+      <div></div>
+      <div class="u-actions">
+        <button class="btn-view" data-phone="${escapeHtml(u.phone)}">${escapeHtml(t('viewChatBtn'))}</button>
+        ${blocked
+          ? `<button class="btn-unblock-small" data-unblock="${escapeHtml(u.phone)}">${escapeHtml(t('unblockBtn'))}</button>`
+          : `<button class="btn-block-small" data-block="${escapeHtml(u.phone)}">${escapeHtml(t('blockBtn'))}</button>`}
+      </div>`;
+    list.appendChild(row);
+  });
+  // Attach handlers
+  list.querySelectorAll('.btn-view').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAdminChat(b.getAttribute('data-phone'));
+    });
+  });
+  list.querySelectorAll('[data-block]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pendingBlockPhone = b.getAttribute('data-block');
+      document.getElementById('blockModal').classList.remove('hidden');
+    });
+  });
+  list.querySelectorAll('[data-unblock]').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const phone = b.getAttribute('data-unblock');
+      const bl = DB.getBlacklist().filter(x => x.phone !== phone);
+      DB.saveBlacklist(bl);
+      showToast(t('userUnblockedToast'), 'success');
+      renderAdminPanel();
+    });
+  });
+  renderSuspiciousLog();
+}
+
+let pendingBlockPhone = null;
+document.getElementById('cancelBlockBtn').addEventListener('click', () => {
+  document.getElementById('blockModal').classList.add('hidden');
+  pendingBlockPhone = null;
+});
+document.getElementById('confirmBlockBtn').addEventListener('click', () => {
+  if (!pendingBlockPhone) return;
+  const users = DB.getUsers();
+  const u = users.find(x => x.phone === pendingBlockPhone);
+  if (u) {
+    const bl = DB.getBlacklist();
+    if (!bl.some(b => b.phone === u.phone)) {
+      bl.push({ phone: u.phone, deviceId: u.deviceId, name: u.name, blockedTime: Date.now() });
+      DB.saveBlacklist(bl);
+    }
+  }
+  document.getElementById('blockModal').classList.add('hidden');
+  showToast(t('userBlockedToast'), 'success');
+  pendingBlockPhone = null;
+  // If admin was viewing this user's chat, go back to list
+  if (state.adminViewingUserPhone === pendingBlockPhone) {
+    showView('admin');
+    renderAdminPanel();
+  } else {
+    renderAdminPanel();
+  }
+});
+
+/* ---------- ADMIN CHAT ---------- */
+function openAdminChat(phone) {
+  state.adminViewingUserPhone = phone;
+  const users = DB.getUsers();
+  const u = users.find(x => x.phone === phone);
+  if (!u) { showView('admin'); renderAdminPanel(); return; }
+  document.getElementById('adminChatName').textContent = u.name;
+  document.getElementById('adminChatPhone').textContent = u.phone + ' · ' + u.deviceType;
+  showView('adminChat');
+  renderAdminChatMessages();
+}
+document.getElementById('adminChatBackBtn').addEventListener('click', () => {
+  state.adminViewingUserPhone = null;
+  state.lastRenderedAdminMsgCount = -1;
+  showView('admin');
+  renderAdminPanel();
+});
+function renderAdminChatMessages() {
+  if (!state.adminViewingUserPhone) return;
+  const container = document.getElementById('adminChatMessages');
+  const msgs = DB.getMessages();
+  const myMsgs = msgs[state.adminViewingUserPhone] || [];
+  if (myMsgs.length !== state.lastRenderedAdminMsgCount) {
+    container.innerHTML = '';
+    if (myMsgs.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'msg-date-sep';
+      empty.textContent = t('adminNoMessages');
+      container.appendChild(empty);
+    } else {
+      let lastDate = '';
+      myMsgs.forEach(m => {
+        const dateStr = formatDateOnly(m.time);
+        if (dateStr !== lastDate) {
+          const sep = document.createElement('div');
+          sep.className = 'msg-date-sep';
+          sep.textContent = dateStr;
+          container.appendChild(sep);
+          lastDate = dateStr;
+        }
+        const row = document.createElement('div');
+        // For admin, admin = self (right), user = other (left)
+        row.className = 'msg-row ' + (m.sender === 'admin' ? 'self' : 'other');
+        const bubble = document.createElement('div');
+        bubble.className = 'msg-bubble ' + (m.sender === 'admin' ? 'self' : 'other');
+        const txt = document.createElement('div');
+        txt.className = 'msg-text';
+        txt.textContent = m.text;
+        const time = document.createElement('div');
+        time.className = 'msg-time';
+        time.textContent = formatDateTime(m.time);
+        bubble.appendChild(txt);
+        bubble.appendChild(time);
+        row.appendChild(bubble);
+        container.appendChild(row);
+      });
+    }
+    state.lastRenderedAdminMsgCount = myMsgs.length;
+    container.scrollTop = container.scrollHeight;
+  }
+  // Update block button label depending on current state
+  const bl = DB.getBlacklist();
+  const isBL = bl.some(b => b.phone === state.adminViewingUserPhone);
+  const blockBtn = document.getElementById('blockUserBtn');
+  if (isBL) {
+    blockBtn.innerHTML = '✅ ' + escapeHtml(t('unblockBtn'));
+    blockBtn.classList.remove('btn-danger');
+    blockBtn.style.background = 'linear-gradient(135deg, #006633, #00cc66)';
+  } else {
+    blockBtn.innerHTML = '🚫 ' + escapeHtml(t('blockBtn'));
+    blockBtn.classList.add('btn-danger');
+    blockBtn.style.background = '';
+  }
+}
+document.getElementById('blockUserBtn').addEventListener('click', () => {
+  if (!state.adminViewingUserPhone) return;
+  const bl = DB.getBlacklist();
+  const isBL = bl.some(b => b.phone === state.adminViewingUserPhone);
+  if (isBL) {
+    // Unblock
+    const newBl = bl.filter(x => x.phone !== state.adminViewingUserPhone);
+    DB.saveBlacklist(newBl);
+    showToast(t('userUnblockedToast'), 'success');
+    renderAdminChatMessages();
+  } else {
+    // Show confirm
+    pendingBlockPhone = state.adminViewingUserPhone;
+    document.getElementById('blockModal').classList.remove('hidden');
+  }
+});
+document.getElementById('adminSendBtn').addEventListener('click', sendAdminMessage);
+document.getElementById('adminMsgInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendAdminMessage(); }
+});
+function sendAdminMessage() {
+  if (!state.adminViewingUserPhone) return;
+  const input = document.getElementById('adminMsgInput');
+  const text = input.value.trim();
+  if (!text) { showToast(t('msgEmpty'), 'error'); return; }
+  const now = Date.now();
+  const msgs = DB.getMessages();
+  if (!msgs[state.adminViewingUserPhone]) msgs[state.adminViewingUserPhone] = [];
+  msgs[state.adminViewingUserPhone].push({ sender: 'admin', text, time: now });
+  DB.saveMessages(msgs);
+  input.value = '';
+  state.lastRenderedAdminMsgCount = -1;
+  renderAdminChatMessages();
+}
+
+/* ---------- BACKUP DOWNLOAD ---------- */
+document.getElementById('backupBtn').addEventListener('click', () => {
+  const users = DB.getUsers();
+  const msgs = DB.getMessages();
+  const bl = DB.getBlacklist();
+  const lines = [];
+  lines.push('========================================');
+  lines.push(t('backupFileTitle'));
+  lines.push('========================================');
+  lines.push('Generated: ' + formatDateTime(Date.now()));
+  lines.push('Total Members: ' + users.length);
+  lines.push('Total Blocked: ' + bl.length);
+  lines.push('');
+  lines.push('========== MEMBERS LIST ==========');
+  users.forEach((u, i) => {
+    lines.push('');
+    lines.push('--- Member #' + (i+1) + ' ---');
+    lines.push('Name           : ' + u.name);
+    lines.push('Phone          : ' + u.phone);
+    lines.push('Device ID      : ' + u.deviceId);
+    lines.push('Device Type    : ' + u.deviceType);
+    lines.push('Register Time  : ' + formatDateTime(u.registerTime));
+    lines.push('Last Active    : ' + formatDateTime(u.lastActive));
+    const isBL = bl.some(b => b.phone === u.phone);
+    lines.push('Status         : ' + (isBL ? 'BLOCKED PERMANENTLY' : 'ACTIVE'));
+  });
+  lines.push('');
+  lines.push('========== ALL CONVERSATIONS ==========');
+  users.forEach(u => {
+    lines.push('');
+    lines.push('=== Conversation with ' + u.name + ' (' + u.phone + ') ===');
+    const conv = msgs[u.phone] || [];
+    if (conv.length === 0) {
+      lines.push('  (No messages)');
+    } else {
+      conv.forEach(m => {
+        const sender = m.sender === 'admin' ? 'ADMIN' : 'USER (' + u.name + ')';
+        lines.push('[' + formatDateTime(m.time) + '] ' + sender + ':');
+        lines.push('  ' + m.text);
+      });
+    }
+  });
+  lines.push('');
+  lines.push('========== BLACKLIST ==========');
+  if (bl.length === 0) {
+    lines.push('(No blocked members)');
+  } else {
+    bl.forEach((b, i) => {
+      lines.push('');
+      lines.push('--- Blocked #' + (i+1) + ' ---');
+      lines.push('Name         : ' + (b.name || '-'));
+      lines.push('Phone        : ' + b.phone);
+      lines.push('Device ID    : ' + b.deviceId);
+      lines.push('Blocked Time : ' + formatDateTime(b.blockedTime));
+    });
+  }
+  lines.push('');
+  lines.push('========================================');
+  lines.push('END OF BACKUP');
+  lines.push('========================================');
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  a.download = 'grup-custom-admin-backup-' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t('backupDownloaded'), 'success');
+});
+
+
+/* ---------- DOWNLOAD FULL INDEX.HTML ---------- */
+document.getElementById('downloadHtmlBtn').addEventListener('click', function() {
+  try {
+    var htmlStr = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+    var allData = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k.indexOf('gca_') === 0) {
+        allData[k] = localStorage.getItem(k);
+      }
+    }
+    delete allData['gca_embedded_restored'];
+    var newDataJson = JSON.stringify(allData);
+    var markerStart = '<!-- EMBEDDED DATA RESTORE SCRIPT';
+    var scriptClose = '</' + 'script>';
+    var startIdx = htmlStr.indexOf(markerStart);
+    var endIdx = htmlStr.indexOf(scriptClose, startIdx) + scriptClose.length;
+    if (startIdx >= 0 && endIdx > startIdx) {
+      var newRestoreBlock = '<!-- ==================================================================== -->\n<!-- EMBEDDED DATA RESTORE SCRIPT (Grup Custom Admin)                     -->\n<!-- Auto-generated by admin \"Muat Turun index.html Lengkap\" button.      -->\n<!-- Restores ALL data into localStorage on first load. A marker key      -->\n<!-- prevents re-overwriting on subsequent loads so new changes persist.  -->\n<!-- ==================================================================== -->\n<' + 'script>\n(function() {\n  try {\n    var MARKER = \"gca_embedded_restored\";\n    if (localStorage.getItem(MARKER)) {\n      console.log(\"[Grup Custom Admin] Embedded data already restored. Skipping.\");\n      return;\n    }\n    var DATA = ' + newDataJson + ';\n    var count = 0;\n    for (var key in DATA) {\n      if (Object.prototype.hasOwnProperty.call(DATA, key)) {\n        try { localStorage.setItem(key, DATA[key]); count++; } catch(e) {}\n      }\n    }\n    localStorage.setItem(MARKER, \"1\");\n    console.log(\"[Grup Custom Admin] Restored \" + count + \" data keys from embedded backup.\");\n  } catch(e) {\n    console.error(\"[Grup Custom Admin] Failed to restore embedded data:\", e);\n  }\n})();\n<' + '/script>';
+      htmlStr = htmlStr.substring(0, startIdx) + newRestoreBlock + htmlStr.substring(endIdx);
+    }
+    var blob = new Blob([htmlStr], {type: 'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    showToast(t('downloadHtmlDone'), 'success');
+  } catch(e) {
+    console.error('Download failed:', e);
+  }
+});
+
+/* ---------- SUSPICIOUS LOG RENDER ---------- */
+function renderSuspiciousLog() {
+  var container = document.getElementById('suspiciousLogSection');
+  if (!container) return;
+  var log = [];
+  try { log = JSON.parse(localStorage.getItem('gca_suspicious_log') || '[]'); } catch(e) {}
+  var h = '<div style="background:rgba(0,20,50,0.4);border:1px solid #0066ff;border-radius:12px;overflow:hidden;box-shadow:0 0 20px rgba(0,102,255,0.2);">';
+  h += '<div style="padding:12px 14px;background:rgba(0,30,80,0.6);border-bottom:1px solid #0066ff;">';
+  h += '<div style="color:#00bbff;font-size:15px;font-weight:700;">' + escapeHtml(t('suspiciousLogTitle')) + '</div>';
+  h += '</div>';
+  if (log.length === 0) {
+    h += '<div class="empty-state">' + escapeHtml(t('suspiciousEmpty')) + '</div>';
+  } else {
+    var reversed = log.slice().reverse();
+    for (var i = 0; i < reversed.length; i++) {
+      var entry = reversed[i];
+      h += '<div style="padding:10px 14px;border-bottom:1px solid rgba(0,102,255,0.15);font-size:13px;">';
+      h += '<div style="color:#ff6688;font-weight:600;margin-bottom:4px;">' + escapeHtml(entry.type === 'duplicate_register' ? t('duplicateRegister') : (entry.type || 'Unknown')) + '</div>';
+      h += '<div style="color:#9bb8e0;">' + escapeHtml(t('suspiciousType')) + ': ' + escapeHtml(entry.type || '-') + ' &middot; ' + escapeHtml(t('suspiciousTime')) + ': ' + escapeHtml(formatDateTime(entry.attemptTime)) + '</div>';
+      h += '<div style="color:#6fa3d8;font-size:11px;margin-top:2px;">' + escapeHtml(entry.phone || '-') + ' &middot; ' + escapeHtml(entry.deviceId || '-') + ' &middot; ' + escapeHtml(entry.deviceType || '-') + '</div>';
+      h += '</div>';
+    }
+  }
+  h += '</div>';
+  container.innerHTML = h;
+}
+/* ---------- ANTI-COPY / ANTI-SCREENSHOT ---------- */
+// Disable right-click on messages
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('.chat-messages') || e.target.closest('.msg-bubble')) {
+    e.preventDefault();
+  }
+});
+// Disable copy on messages
+document.addEventListener('copy', (e) => {
+  if (e.target.closest('.chat-messages') || e.target.closest('.msg-bubble')) {
+    e.preventDefault();
+    return false;
+  }
+});
+// Disable cut
+document.addEventListener('cut', (e) => {
+  if (e.target.closest('.chat-messages') || e.target.closest('.msg-bubble')) {
+    e.preventDefault();
+    return false;
+  }
+});
+// Detect PrintScreen key
+document.addEventListener('keyup', (e) => {
+  if (e.key === 'PrintScreen' || e.code === 'PrintScreen' || e.keyCode === 44) {
+    try {
+      if (navigator.clipboard) navigator.clipboard.writeText('');
+    } catch(err) {}
+    showToast('🛡️ Tangkapan skrin dilarang', 'info');
+  }
+});
+// Block common screenshot combos (best-effort)
+document.addEventListener('keydown', (e) => {
+  // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J (devtools), Ctrl+U (view source)
+  if ((e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) ||
+      (e.ctrlKey && e.key === 'u')) {
+    // Allow devtools in admin mode? Better not. Keep blocked for end users.
+    if (!state.isAdmin) {
+      e.preventDefault();
+    }
+  }
+  // Windows+Shift+S (Snipping Tool) cannot be blocked by JS, but blur on key combo as deterrent
+  if (e.key === 'PrintScreen') {
+    try { if (navigator.clipboard) navigator.clipboard.writeText(''); } catch(err) {}
+  }
+});
+
+/* ---------- BLOCK MODAL CLICK OUTSIDE ---------- */
+document.getElementById('blockModal').addEventListener('click', (e) => {
+  if (e.target.id === 'blockModal') document.getElementById('blockModal').classList.add('hidden');
+});
+document.getElementById('adminLoginModal').addEventListener('click', (e) => {
+  if (e.target.id === 'adminLoginModal') document.getElementById('adminLoginModal').classList.add('hidden');
+});
+
+/* ---------- INIT ---------- */
+function init() {
+  const lang = DB.getLanguage();
+  DB.saveLanguage(lang); // ensure first-time default is saved as 'id'
+  applyLanguage();
+  state.currentUser = DB.getCurrentUser();
+  // Restore admin session if valid
+  const sess = parseInt(DB.getAdminSession());
+  if (sess && (Date.now() - sess) < 30*60*1000) {
+    state.isAdmin = true;
+  }
+  if (state.currentUser) {
+    // Check if blocked
+    const deviceId = getDeviceId();
+    if (isBlocked(state.currentUser.phone, deviceId)) {
+      DB.clearCurrentUser();
+      state.currentUser = null;
+      showToast(t('userBlocked'), 'error');
+      showView('home');
+    } else {
+      updateLastActive();
+      showView('chat');
+      renderChatMessages();
+    }
+  } else {
+    showView('home');
+  }
+}
+init();
+</script>
+
+
+</body></html>
